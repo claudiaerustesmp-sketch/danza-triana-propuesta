@@ -1,0 +1,4 @@
+# Prototipo: no indexar hasta que la escuela autorice la publicación.
+# Esto no protege el contenido; solo pide a los buscadores que no lo indexen.
+User-agent: *
+Disallow: /
