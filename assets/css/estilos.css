@@ -566,3 +566,4 @@ main > .cifras-triana { padding-inline: var(--lateral); }
   .cifras-triana__item:last-child { border-right: 0; padding-right: 0; }
   .cifras-triana__lista { border-bottom: 1px solid rgba(250, 248, 244, .28); }
 }
+.portada .saltar:focus-visible { outline-color: #FAF8F4; }
