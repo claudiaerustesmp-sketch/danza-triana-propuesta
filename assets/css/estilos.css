@@ -514,7 +514,7 @@ label.campo { margin-bottom: var(--e-2); }
 .escena { position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: #110D0C; color: #FAF8F4; }
 main > .escena { padding-inline: 0; }
 .escena__capas { position: absolute; inset: 0; z-index: -1; }
-.escena__capa { position: absolute; inset: 0; margin: 0; display: flex; justify-content: center; align-items: flex-end; will-change: transform; }
+.escena__capa { position: absolute; inset: 0; margin: 0; display: flex; justify-content: center; align-items: flex-end; }
 .escena__capa img { background: none; height: 100%; width: 100%; object-fit: cover; object-position: 50% 15%; }
 .escena__fondo img { filter: brightness(.82); }
 .escena__palabra img { width: min(88vw, 1500px) !important; height: auto !important; object-fit: contain !important; opacity: .18; }
@@ -539,4 +539,13 @@ main > .escena { padding-inline: 0; }
   .escena__texto { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: end; gap: var(--e-12); padding-bottom: var(--e-12); }
 }
 @media (min-width: 80rem) { .escena__h1 { max-width: 14ch; } }
-@media (prefers-reduced-motion: reduce) { .escena__capa { transform: none !important; will-change: auto; } }
+/* Entrada: fondo, después «Triana» y por último la bailaora. Una sola vez, 1,5 s. */
+@keyframes escena-fondo { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@keyframes escena-palabra { from { opacity: 0; transform: translateY(8%); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+@keyframes escena-figura { from { opacity: 0; transform: translateY(3%); } to { opacity: 1; transform: none; } }
+@keyframes escena-texto { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.escena__fondo { animation: escena-fondo 1.2s cubic-bezier(.2,.7,.2,1) both; }
+.escena__palabra { animation: escena-palabra 1s cubic-bezier(.2,.7,.2,1) .25s both; }
+.escena__figura { animation: escena-figura 1s cubic-bezier(.2,.7,.2,1) .5s both; }
+.escena__texto { animation: escena-texto .8s ease-out .7s both; }
+@media (prefers-reduced-motion: reduce) { .escena__fondo, .escena__palabra, .escena__figura, .escena__texto { animation: none; } }
