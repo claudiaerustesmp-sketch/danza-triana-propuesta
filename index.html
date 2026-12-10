@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/estilos.css?v=202612101208">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=202612101216">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +40,7 @@
     "sameAs": ["https://www.instagram.com/escueladedanzatriana", "https://www.facebook.com/EscuelaDeDanzaTriana/"]
   }
   </script>
-  <script defer src="assets/js/app.js?v=202612101208"></script>
+  <script defer src="assets/js/app.js?v=202612101216"></script>
 </head>
 <body class="portada con-barra">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -133,14 +133,33 @@
   </ul>
 </section>
 
-<section class="banda banda--acento" aria-labelledby="t-por-que">
-  <h2 id="t-por-que" class="banda__titulo">Por qué Triana</h2>
-  <ul class="datos">
-    <li><span class="cifra">1990</span><span>Más de 30 años enseñando danza en Fuenlabrada</span></li>
-    <li><span class="cifra">100 %</span><span>de aprobados en los exámenes de ACADE</span></li>
-    <li><span class="cifra">5,0</span><span>de nota con 28 opiniones en Google</span></li>
-    <li><span class="cifra">16</span><span>grupos, de los 4 años a adultos</span></li>
-  </ul>
+<section class="cifras-triana" aria-labelledby="t-por-que">
+  <div class="cifras-triana__cabeza">
+    <p class="cifras-triana__etiqueta">Por qué Triana</p>
+    <h2 id="t-por-que" class="cifras-triana__titulo">Más de tres décadas formando bailarinas y bailarines en Fuenlabrada.</h2>
+  </div>
+  <ol class="cifras-triana__lista">
+    <li class="cifras-triana__item">
+      <span class="cifras-triana__num" data-contar="1990" data-desde="1950">1990</span>
+      <span class="cifras-triana__rotulo">Año de fundación</span>
+      <span class="cifras-triana__texto">Más de 30 años enseñando danza en Fuenlabrada.</span>
+    </li>
+    <li class="cifras-triana__item">
+      <span class="cifras-triana__num"><span data-contar="100">100</span><span class="cifras-triana__unidad">%</span></span>
+      <span class="cifras-triana__rotulo">Exámenes de ACADE</span>
+      <span class="cifras-triana__texto">De aprobados en los exámenes oficiales, según la escuela.</span>
+    </li>
+    <li class="cifras-triana__item">
+      <span class="cifras-triana__num" data-contar="5,0" data-decimales="1">5,0</span>
+      <span class="cifras-triana__rotulo">Nota en Google</span>
+      <span class="cifras-triana__texto">Sobre 5, con 28 opiniones de familias y alumnado.</span>
+    </li>
+    <li class="cifras-triana__item">
+      <span class="cifras-triana__num" data-contar="16">16</span>
+      <span class="cifras-triana__rotulo">Grupos</span>
+      <span class="cifras-triana__texto">De los 4 años a adultos, de iniciación a avanzado.</span>
+    </li>
+  </ol>
 </section>
 
 <section class="seccion resenas" aria-labelledby="t-resenas">

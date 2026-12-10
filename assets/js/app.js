@@ -331,3 +331,27 @@
   escena.addEventListener("pointerleave", function () { px = 0; py = 0; pedir(); });
   window.addEventListener("scroll", function () { sy = Math.min(window.scrollY, escena.offsetHeight); pedir(); }, { passive: true });
 })();
+
+/* Por qué Triana: las cifras cuentan hacia arriba al aparecer (el valor final está siempre en el HTML) */
+(function () {
+  var nums = [].slice.call(document.querySelectorAll("[data-contar]"));
+  if (!nums.length || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  nums.forEach(function (el) {
+    var fin = parseFloat(String(el.getAttribute("data-contar")).replace(",", "."));
+    var desde = parseFloat(el.getAttribute("data-desde") || "0");
+    var dec = parseInt(el.getAttribute("data-decimales") || "0", 10);
+    var fmt = function (v) { return v.toFixed(dec).replace(".", ","); };
+    el.setAttribute("aria-label", fmt(fin));
+    var obs = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; obs.disconnect();
+      var t0 = null, dur = 1400;
+      function paso(t) {
+        if (!t0) t0 = t; var k = Math.min((t - t0) / dur, 1); k = 1 - Math.pow(1 - k, 3);
+        el.textContent = fmt(desde + (fin - desde) * k);
+        if (k < 1) requestAnimationFrame(paso);
+      }
+      el.textContent = fmt(desde); requestAnimationFrame(paso);
+    }, { threshold: 0.6 });
+    obs.observe(el);
+  });
+})();

@@ -540,3 +540,29 @@ main > .escena { padding-inline: 0; }
 }
 @media (min-width: 80rem) { .escena__h1 { max-width: 14ch; } }
 @media (prefers-reduced-motion: reduce) { .escena__capa { transform: none !important; } }
+
+/* ---------- Por qué Triana: cifras editoriales ---------- */
+.cifras-triana { background: #110D0C; color: #FAF8F4; padding: var(--e-16) var(--lateral); }
+main > .cifras-triana { padding-inline: var(--lateral); }
+.cifras-triana__cabeza { display: grid; gap: var(--e-3); max-width: 46rem; margin-bottom: var(--e-12); }
+.cifras-triana__etiqueta { margin: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #C9B8B0; }
+.cifras-triana__titulo { margin: 0; font: 400 clamp(1.75rem, 3.4vw, 2.75rem)/1.15 var(--serif); color: #FAF8F4; }
+.cifras-triana__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid rgba(250, 248, 244, .28); }
+.cifras-triana__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-2); padding: var(--e-6) 0 var(--e-8); border-bottom: 1px solid rgba(250, 248, 244, .28); }
+.cifras-triana__num { display: block; font: 400 clamp(4.5rem, 11vw, 9.5rem)/.9 var(--serif); letter-spacing: -0.02em; color: #FAF8F4; font-variant-numeric: tabular-nums; }
+.cifras-triana__unidad { font-size: .5em; vertical-align: .75em; margin-left: .05em; }
+.cifras-triana__rotulo { margin-top: var(--e-3); font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #C9B8B0; }
+.cifras-triana__texto { font-size: 1rem; line-height: 1.5; color: #E8DCD6; max-width: 28ch; }
+@media (min-width: 48rem) {
+  .cifras-triana__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cifras-triana__item:nth-child(odd) { padding-right: var(--e-8); border-right: 1px solid rgba(250, 248, 244, .28); }
+  .cifras-triana__item:nth-child(even) { padding-left: var(--e-8); }
+}
+@media (min-width: 80rem) {
+  .cifras-triana__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cifras-triana__item { padding: var(--e-8) var(--e-6) var(--e-10); border-bottom: 0; border-right: 1px solid rgba(250, 248, 244, .28); }
+  .cifras-triana__item:nth-child(odd), .cifras-triana__item:nth-child(even) { padding: var(--e-8) var(--e-6) var(--e-10); border-right: 1px solid rgba(250, 248, 244, .28); }
+  .cifras-triana__item:first-child { padding-left: 0; }
+  .cifras-triana__item:last-child { border-right: 0; padding-right: 0; }
+  .cifras-triana__lista { border-bottom: 1px solid rgba(250, 248, 244, .28); }
+}
