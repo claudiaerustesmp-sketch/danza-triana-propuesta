@@ -515,7 +515,7 @@ label.campo { margin-bottom: var(--e-2); }
 main > .escena { padding-inline: 0; }
 .escena__capas { position: absolute; inset: 0; z-index: -1; }
 .escena__capa { position: absolute; inset: 0; margin: 0; display: flex; justify-content: center; align-items: flex-end; will-change: transform; }
-.escena__capa img { background: none; height: 100%; width: 100%; object-fit: cover; object-position: 50% 30%; }
+.escena__capa img { background: none; height: 100%; width: 100%; object-fit: cover; object-position: 50% 15%; }
 .escena__fondo img { filter: brightness(.82); }
 .escena__palabra img { width: min(88vw, 1500px) !important; height: auto !important; object-fit: contain !important; opacity: .18; }
 .escena__palabra { align-items: flex-start; padding-top: 16svh; font-family: var(--serif); font-size: clamp(6rem, 30vw, 26rem); line-height: .8; letter-spacing: -0.03em; color: rgba(250, 248, 244, .16); white-space: nowrap; user-select: none; }

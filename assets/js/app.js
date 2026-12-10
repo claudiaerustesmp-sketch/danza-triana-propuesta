@@ -309,7 +309,8 @@
     var marcar = function () { cab.classList.toggle("cabecera--solida", window.scrollY > (escena ? escena.offsetHeight - 120 : 40)); };
     marcar(); window.addEventListener("scroll", marcar, { passive: true });
   }
-  if (!escena || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // Solo en escritorio con ratón: en móvil el scroll movía las capas y recortaba la figura
+  if (!escena || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(pointer: fine) and (min-width: 64rem)").matches) return;
   var capas = [].slice.call(escena.querySelectorAll("[data-profundidad]"));
   var px = 0, py = 0, tx = 0, ty = 0, sy = 0, pendiente = false;
   var fino = window.matchMedia("(pointer: fine)").matches;
@@ -318,7 +319,7 @@
     tx += (px - tx) * 0.08; ty += (py - ty) * 0.08;
     capas.forEach(function (c) {
       var d = parseFloat(c.getAttribute("data-profundidad"));
-      var x = tx * 18 * d, y = ty * 12 * d - sy * (0.35 - d * 0.3);
+      var x = tx * 18 * d, y = ty * 12 * d - sy * 0.12 * d;
       c.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
     });
     if (Math.abs(px - tx) > 0.001 || Math.abs(py - ty) > 0.001) pedir();
