@@ -542,7 +542,7 @@ main > .escena { padding-inline: 0; }
 @media (prefers-reduced-motion: reduce) { .escena__capa { transform: none !important; } }
 
 /* ---------- Por qué Triana: cifras editoriales ---------- */
-.cifras-triana { background: #110D0C; color: #FAF8F4; padding: var(--e-16) var(--lateral); }
+.cifras-triana { background: var(--burdeos); color: #FAF8F4; padding: var(--e-16) var(--lateral); }
 main > .cifras-triana { padding-inline: var(--lateral); }
 .cifras-triana__cabeza { display: grid; gap: var(--e-3); max-width: 46rem; margin-bottom: var(--e-12); }
 .cifras-triana__etiqueta { margin: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #C9B8B0; }
