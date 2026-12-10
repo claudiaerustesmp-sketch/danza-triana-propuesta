@@ -88,17 +88,32 @@
   </header>
 
   <main id="contenido" tabindex="-1">
-    <section class="hero">
-  <div class="hero__texto">
-    <p class="etiqueta etiqueta--acento">Escuela de danza · Fuenlabrada</p>
-    <h1 class="display">Danza española, flamenco y ballet en Fuenlabrada desde 1990</h1>
-    <p class="hero__entradilla">También folklore, escuela bolera y funky. Grupos desde los 4 años y para adultos.</p>
-    <div class="botones">
-      <a class="boton boton--principal" href="clase-de-prueba/index.html" data-evento="cta_prueba" data-origen="hero">Prueba una clase gratis</a>
-      <a class="boton boton--secundario" href="clases/index.html">Ver clases</a>
+    <section class="escena" aria-labelledby="t-portada" data-escena>
+  <div class="escena__capas" aria-hidden="true">
+    <picture class="escena__capa escena__fondo" data-profundidad="0.25">
+      <source type="image/webp" srcset="assets/hero/fondo-720.webp 720w, assets/hero/fondo.webp 1440w" sizes="(min-width: 48rem) 80vh, 100vw">
+      <img src="assets/hero/fondo.jpg" alt="" width="1440" height="1801" fetchpriority="high" decoding="async">
+    </picture>
+    <p class="escena__capa escena__palabra" data-profundidad="0.6">Triana</p>
+    <picture class="escena__capa escena__figura" data-profundidad="1">
+      <source type="image/webp" srcset="assets/hero/bailaora-720.webp 720w, assets/hero/bailaora.webp 1440w" sizes="(min-width: 48rem) 80vh, 100vw">
+      <img src="assets/hero/bailaora.png" alt="" width="1440" height="1801" decoding="async">
+    </picture>
+  </div>
+  <div class="escena__texto">
+    <div class="escena__titular">
+      <p class="escena__etiqueta">Escuela de danza · Fuenlabrada · Desde 1990</p>
+      <h1 id="t-portada" class="escena__h1">Danza española, flamenco y ballet en Fuenlabrada</h1>
+    </div>
+    <div class="escena__lado">
+      <p class="escena__entradilla">También folklore, escuela bolera y funky. Grupos desde los 4 años y para adultos.</p>
+      <div class="botones">
+        <a class="boton boton--principal" href="clase-de-prueba/index.html" data-evento="cta_prueba" data-origen="hero">Prueba una clase gratis</a>
+        <a class="boton boton--claro" href="clases/index.html">Ver clases</a>
+      </div>
     </div>
   </div>
-  <div class="hero__foto"><picture><source type="image/webp" srcset="assets/fotos/Ug_CAtmxZ3-400.webp 400w, assets/fotos/Ug_CAtmxZ3-800.webp 800w" sizes="(min-width: 64rem) 56vw, 100vw"><img src="assets/fotos/Ug_CAtmxZ3-400.jpeg" alt="Grupo de bailaoras con vestidos rojos de flamenco bailando en el escenario" loading="eager" decoding="async" class="" width="800" height="481" srcset="assets/fotos/Ug_CAtmxZ3-400.jpeg 400w, assets/fotos/Ug_CAtmxZ3-800.jpeg 800w" sizes="(min-width: 64rem) 56vw, 100vw"></picture></div>
+  <p class="visualmente-oculto">Fotografía: una bailaora de la escuela con falda y top grises baila sobre el escenario, entre humo y luz cálida.</p>
 </section>
 
 <section class="seccion accesos-seccion" aria-labelledby="t-publico">

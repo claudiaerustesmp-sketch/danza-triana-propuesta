@@ -300,3 +300,34 @@
   var avisoDemo = document.querySelector("[data-aviso-demo]");
   if (avisoDemo && location.hash === "#demo") avisoDemo.hidden = false;
 })();
+
+/* Portada: escena por capas (paralaje con el puntero y con el scroll) y cabecera transparente */
+(function () {
+  var escena = document.querySelector("[data-escena]");
+  var cab = document.querySelector(".cabecera");
+  if (cab && document.body.classList.contains("portada")) {
+    var marcar = function () { cab.classList.toggle("cabecera--solida", window.scrollY > (escena ? escena.offsetHeight - 120 : 40)); };
+    marcar(); window.addEventListener("scroll", marcar, { passive: true });
+  }
+  if (!escena || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var capas = [].slice.call(escena.querySelectorAll("[data-profundidad]"));
+  var px = 0, py = 0, tx = 0, ty = 0, sy = 0, pendiente = false;
+  var fino = window.matchMedia("(pointer: fine)").matches;
+  function pintar() {
+    pendiente = false;
+    tx += (px - tx) * 0.08; ty += (py - ty) * 0.08;
+    capas.forEach(function (c) {
+      var d = parseFloat(c.getAttribute("data-profundidad"));
+      var x = tx * 18 * d, y = ty * 12 * d - sy * (0.35 - d * 0.3);
+      c.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
+    });
+    if (Math.abs(px - tx) > 0.001 || Math.abs(py - ty) > 0.001) pedir();
+  }
+  function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }
+  if (fino) escena.addEventListener("pointermove", function (e) {
+    var r = escena.getBoundingClientRect();
+    px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5; pedir();
+  });
+  escena.addEventListener("pointerleave", function () { px = 0; py = 0; pedir(); });
+  window.addEventListener("scroll", function () { sy = Math.min(window.scrollY, escena.offsetHeight); pedir(); }, { passive: true });
+})();
