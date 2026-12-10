@@ -479,6 +479,12 @@ label.campo { margin-bottom: var(--e-2); }
   html:has(.con-barra) { scroll-padding-bottom: calc(var(--alto-barra) + 16px); }
   .barra-prueba { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-2); align-items: center; min-height: var(--alto-barra); padding: var(--e-3) var(--margen) calc(var(--e-3) + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 1px solid var(--linea); box-shadow: 0 -8px 24px rgba(28, 23, 24, .08); }
   .barra-prueba__llamar { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 48px; padding: 0 var(--e-4); border: 1.5px solid var(--burdeos); border-radius: var(--r-total); color: var(--burdeos); font-weight: 600; text-decoration: none; }
+  /* Por debajo de ~360 px, «Llamar» se queda en icono (el texto sigue para lectores de pantalla) para que el botón principal no se corte. */
+  @media (max-width: 22.5rem) {
+    .barra-prueba__llamar { width: 48px; padding: 0; justify-content: center; }
+    .barra-prueba__llamar span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .barra-prueba .boton { padding-inline: var(--e-3); }
+  }
 }
 
 /* ---------- Sistema de diseño (página interna) ---------- */
