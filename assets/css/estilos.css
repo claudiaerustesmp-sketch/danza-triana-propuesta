@@ -526,6 +526,7 @@ main > .escena { padding-inline: 0; }
 .escena__texto { width: 100%; padding: calc(var(--alto-cabecera) + var(--e-8)) var(--lateral) var(--e-8); display: grid; gap: var(--e-5); }
 .escena__etiqueta { margin: 0 0 var(--e-3); font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E8DCD6; }
 .escena__h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(2.375rem, 6.2vw, 5rem); line-height: 1.02; letter-spacing: -0.01em; max-width: 13ch; color: #FAF8F4; }
+.escena__sub { margin: var(--e-4) 0 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.4; color: #E8DCD6; }
 .escena__entradilla { margin: 0 0 var(--e-5); font-size: 1.0625rem; line-height: 1.5; color: #E8DCD6; max-width: 34ch; }
 .boton--claro { background: transparent; color: #FAF8F4; border: 1.5px solid rgba(250, 248, 244, .7); }
 .boton--claro:hover { background: rgba(250, 248, 244, .12); }
