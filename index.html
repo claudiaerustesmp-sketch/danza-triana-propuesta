@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/estilos.css?v=20261212133428">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=20261212134011">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +40,7 @@
     "sameAs": ["https://www.instagram.com/escueladedanzatriana", "https://www.facebook.com/EscuelaDeDanzaTriana/"]
   }
   </script>
-  <script defer src="assets/js/app.js?v=20261212133428"></script>
+  <script defer src="assets/js/app.js?v=20261212134011"></script>
 </head>
 <body class="portada con-barra">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -218,10 +218,17 @@
   </div>
 </section>
 
-<section class="banda banda--suave cierre">
-  <h2 class="h2">La primera clase es gratis</h2>
-  <p class="secundario">Elige grupo y la escuela se pone en contacto contigo para fijar el día.</p>
-  <a class="boton boton--principal" href="clase-de-prueba/index.html" data-evento="cta_prueba" data-origen="cierre">Prueba una clase gratis</a>
+<section class="cierre-gran" aria-labelledby="t-cierre">
+  <img class="cierre-gran__palabra" src="assets/hero/triana.png" alt="" width="2400" height="579" loading="lazy" decoding="async">
+  <div class="cierre-gran__contenido">
+    <p class="cierre-gran__etiqueta">Grupos desde los 4 años y para adultos</p>
+    <h2 id="t-cierre" class="cierre-gran__titulo">La primera clase es gratis.</h2>
+    <p class="cierre-gran__texto">Elige grupo y la escuela se pone en contacto contigo para fijar el día.</p>
+    <div class="cierre-gran__acciones">
+      <a class="cierre-gran__cta" href="clase-de-prueba/index.html" data-evento="cta_prueba" data-origen="cierre">Prueba una clase gratis <span aria-hidden="true">→</span></a>
+      <a class="cierre-gran__tel" href="tel:+34916085105" data-evento="llamar" data-origen="cierre">o llama al 916 085 105</a>
+    </div>
+  </div>
 </section>
 
   </main>

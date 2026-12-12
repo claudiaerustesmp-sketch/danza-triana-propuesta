@@ -565,3 +565,20 @@ main > .cifras-triana { padding-inline: var(--lateral); }
   .cifras-triana__lista { border-bottom: 1px solid rgba(250, 248, 244, .28); }
 }
 .portada .saltar:focus-visible { outline-color: #FAF8F4; }
+
+/* ---------- Portada: cierre con gran llamada a la acción ---------- */
+.cierre-gran { position: relative; isolation: isolate; overflow: hidden; background: #110D0C; color: #FAF8F4; padding: var(--e-16) var(--lateral) var(--e-12); border-bottom: 1px solid rgba(250, 248, 244, .14); }
+main > .cierre-gran { padding-inline: var(--lateral); }
+.cierre-gran__palabra { position: absolute; z-index: -1; left: 50%; bottom: -6%; width: min(110vw, 1700px); height: auto; transform: translateX(-50%); opacity: .08; pointer-events: none; background: none; }
+.cierre-gran__contenido { display: grid; gap: var(--e-4); max-width: 60rem; }
+.cierre-gran__etiqueta { margin: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #C9B8B0; }
+.cierre-gran__titulo { margin: 0; font: 400 clamp(3rem, 9vw, 8rem)/.95 var(--serif); letter-spacing: -0.02em; color: #FAF8F4; }
+.cierre-gran__texto { margin: var(--e-3) 0 0; font-size: 1.125rem; line-height: 1.5; color: #E8DCD6; max-width: 40ch; }
+.cierre-gran__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4) var(--e-6); margin-top: var(--e-6); }
+.cierre-gran__cta { display: inline-flex; align-items: center; gap: .5em; min-height: 56px; padding: 0 var(--e-8); border-radius: 999px; background: var(--burdeos); color: #fff; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 600; text-decoration: none; transition: background-color .2s, transform .2s; }
+.cierre-gran__cta span { transition: transform .2s; }
+.cierre-gran__cta:hover { background: #7A1527; }
+.cierre-gran__cta:hover span { transform: translateX(4px); }
+.cierre-gran__tel { color: #FAF8F4; font-size: 1.0625rem; text-underline-offset: .2em; }
+.cierre-gran :focus-visible { outline: 3px solid #FAF8F4; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .cierre-gran__cta, .cierre-gran__cta span { transition: none; } }
