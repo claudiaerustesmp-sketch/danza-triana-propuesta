@@ -766,3 +766,33 @@ main > .cierre-gran { padding-inline: var(--lateral); }
 .cabeza-pagina .botones { margin-top: var(--e-6); }
 .semana-grupo--estilo .semana-grupo__dia--libre { display: none; }
 a.semana-grupo__disciplina { color: var(--burdeos); }
+
+/* ---------- Pulido ---------- */
+.sin-corte { white-space: nowrap; }
+/* Barra fija: se retira mientras se ve la escena de la portada */
+@media (max-width: 47.99rem) {
+  .barra-prueba { transition: transform .25s ease, visibility .25s; }
+  .barra-prueba--oculta { transform: translateY(110%); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .barra-prueba { transition: none; } }
+/* Cifras en el móvil: dos por fila en vez de una columna larga */
+@media (max-width: 47.99rem) {
+  .cifras-triana { padding-block: var(--e-12); }
+  .cifras-triana__cabeza { margin-bottom: var(--e-8); }
+  .cifras-triana__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cifras-triana__item { padding: var(--e-5) 0 var(--e-6); }
+  .cifras-triana__item:nth-child(odd) { padding-right: var(--e-4); border-right: 1px solid rgba(250, 248, 244, .28); }
+  .cifras-triana__item:nth-child(even) { padding-left: var(--e-4); }
+  .cifras-triana__num { font-size: clamp(3rem, 15vw, 4.5rem); }
+  .cifras-triana__texto { font-size: .875rem; }
+}
+/* Transiciones entre páginas: fundido corto, la cabecera se queda quieta. Sin movimiento si se pide reducirlo. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .cabecera { view-transition-name: cabecera; }
+  ::view-transition-old(root) { animation: vt-sale .18s ease both; }
+  ::view-transition-new(root) { animation: vt-entra .28s ease both; }
+  @keyframes vt-sale { to { opacity: 0; } }
+  @keyframes vt-entra { from { opacity: 0; transform: translateY(8px); } }
+}
+.cifras-triana__unidad { line-height: 0; }

@@ -413,6 +413,11 @@
     var marcar = function () { cab.classList.toggle("cabecera--solida", window.scrollY > (escena ? escena.offsetHeight - 120 : 40)); };
     marcar(); window.addEventListener("scroll", marcar, { passive: true });
   }
+  // En la portada, la barra fija no se muestra mientras se ve la escena, que ya tiene su propio botón
+  var barraP = document.querySelector(".barra-prueba");
+  if (escena && barraP && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { barraP.classList.toggle("barra-prueba--oculta", es[0].isIntersecting); }, { rootMargin: "0px 0px -35% 0px" }).observe(escena);
+  }
   if (!escena || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var capas = [].slice.call(escena.querySelectorAll("[data-profundidad]"));
   var px = 0, py = 0, tx = 0, ty = 0, sy = 0, pendiente = false;
