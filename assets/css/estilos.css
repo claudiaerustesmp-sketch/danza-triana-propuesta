@@ -627,21 +627,38 @@ main > .cierre-gran { padding-inline: var(--lateral); }
 .bloque__grupo { font-size: .75rem; color: var(--texto-2); }
 
 @media print {
-  .cabecera, .pie, .barra-prueba, .saltar, .horario-controles, .vistas .chips, .dias-pestanas, .agenda, .horario-imprimir, main > .nota { display: none !important; }
-  .vistas, .vistas[hidden] { display: block !important; }
-  body { background: #fff !important; color: #000; }
-  .cabeza-pagina { padding: 0 0 8pt; }
-  .semana, .semana[hidden] { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10pt; padding: 0; }
-  .semana .dia { display: flex !important; break-inside: avoid; }
-  .semana .dia[hidden], .semana .dia--sin-clases { display: none !important; }
-  .dia__nombre { font-size: 14pt; border-bottom-color: #000; }
-  .sesion { background: none !important; border: 1px solid #000 !important; break-inside: avoid; padding: 3pt 5pt; }
+  /* El horario cabe en una sola hoja A4 apaisada: los seis días en columnas */
+  @page { size: A4 landscape; margin: 9mm 10mm; }
+  html { font-size: 9pt; }
+  .cabecera, .pie, .barra-prueba, .saltar, .horario-controles, .vistas, .dias-pestanas, .agenda, .horario-imprimir, main > .nota, .leyenda, [data-filtros], [data-filtro-activo]:empty { display: none !important; }
+  body, main { background: #fff !important; color: #000; padding: 0 !important; margin: 0; }
+  .cabeza-pagina { display: flex !important; align-items: baseline; justify-content: space-between; gap: 8pt; padding: 0 0 5pt !important; margin: 0 0 5pt; border-bottom: 1.5pt solid #000; }
+  .cabeza-pagina .h1 { font-size: 18pt; line-height: 1; }
+  .cabeza-pagina .secundario { font-size: 8.5pt; color: #000; margin: 0; }
+  .horario-filtro-activo { margin: 0 0 4pt !important; font-size: 9pt; color: #000 !important; }
+  .semana, .semana[hidden] { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4pt; padding: 0 !important; margin: 0; }
+  .semana .dia, .semana .dia[hidden] { display: block !important; padding: 0 !important; margin: 0; }
+  .semana .dia--sin-clases .dia__lista { display: none; }
+  .dia__nombre { font-size: 10.5pt; line-height: 1.2; margin: 0 0 3pt !important; padding: 0 0 2pt !important; border-bottom: 1pt solid #000 !important; display: flex; justify-content: space-between; align-items: baseline; }
+  .dia__total { font-size: 7pt; color: #000; }
+  .dia__lista { display: grid !important; gap: 2pt !important; margin: 0; padding: 0; }
+  .sesion { display: block !important; background: none !important; border: .75pt solid #000 !important; border-radius: 2.5pt !important; padding: 2pt 4pt !important; break-inside: avoid; min-height: 0 !important; line-height: 1.2; }
+  .sesion--adultos { border-style: dashed !important; }
   .sesion[hidden] { display: none !important; }
+  .sesion__hora, .sesion__fin, .sesion__cuerpo, .sesion__clase { display: inline !important; }
+  .sesion__hora { font: 600 8.6pt/1.25 var(--sans) !important; margin-right: 3pt; }
+  .solo-pantalla { display: none !important; }
+  .sesion__fin { font: 400 8.6pt/1.25 var(--sans) !important; color: #000 !important; margin: 0 !important; }
+  .sesion__clase { font-size: 8.6pt !important; font-weight: 600; }
+  .sesion__meta { display: block !important; font-size: 7.6pt !important; line-height: 1.2; color: #000 !important; margin: 0 !important; }
+  .sesion__meta [aria-hidden="true"], .sesion__publico { display: none !important; }
+  .sesion__grupo { color: #000 !important; text-decoration: none !important; }
   .sesion__grupo::after { display: none; }
-  .sesion__grupo { color: #000; }
   .dia__vacio { display: none !important; }
-  @page { margin: 12mm; }
+  .solo-impresion { display: flex !important; justify-content: space-between; margin-top: 5pt; padding-top: 3pt; border-top: .75pt solid #000; font-size: 7.5pt; }
+  * { box-shadow: none !important; }
 }
+.solo-impresion { display: none; }
 
 /* ---------- ¿Qué clase es para mí? ---------- */
 .elige { margin-block: var(--e-2) var(--e-8); padding: var(--e-6) var(--e-5); background: var(--banda); border-radius: var(--r-l); display: grid; gap: var(--e-6); }
