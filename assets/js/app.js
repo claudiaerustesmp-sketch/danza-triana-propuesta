@@ -147,8 +147,14 @@
       });
     });
     escritorio.addEventListener("change", ponerVista);
-    var imprimir = document.querySelector("[data-imprimir]");
-    if (imprimir) { imprimir.hidden = false; imprimir.addEventListener("click", function () { medir("horario_imprimir", {}); window.print(); }); }
+    // Descarga en PDF: la semana completa o, con un grupo elegido, la hoja de ese grupo
+    var pdf = document.querySelector("[data-pdf]");
+    var ponerPdf = function () {
+      if (!pdf) return;
+      var op = selG && selG.value ? selG.selectedOptions[0] : null;
+      pdf.href = pdf.getAttribute("data-base") + (op ? "-" + op.value : "") + ".pdf";
+      pdf.querySelector("[data-pdf-texto]").textContent = op ? "Descargar en PDF el horario de " + op.textContent.trim() : "Descargar horario en PDF";
+    };
     var seleccionar = function (dia, enfocar) {
       activo = dia;
       tabs.forEach(function (t) {
@@ -195,6 +201,7 @@
       var u = new URL(location.href);
       if (estadoH.grupo) u.searchParams.set("grupo", estadoH.grupo); else u.searchParams.delete("grupo");
       history.replaceState(null, "", u.pathname + u.search + u.hash);
+      ponerPdf();
     };
     selG.addEventListener("change", function () { estadoH.grupo = selG.value; urlGrupo(); aplicarH(); medir("filtro", { tipo: "grupo", valor: selG.value || "todos", pagina: "horario" }); });
     semana.querySelectorAll("[data-limpiar]").forEach(function (b) {
@@ -203,6 +210,7 @@
     movil.addEventListener("change", modo);
     modo();
     ponerVista();
+    ponerPdf();
   }
 
   /* ---------- ¿Qué clase es para mí? ---------- */

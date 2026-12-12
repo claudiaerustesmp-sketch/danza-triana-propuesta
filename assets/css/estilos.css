@@ -848,3 +848,4 @@ a.semana-grupo__disciplina { color: var(--burdeos); }
   .pie__dentro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--e-5); }
   .pie__dentro > :nth-child(1), .pie__dentro > :nth-child(2) { grid-column: 1 / -1; }
 }
+.horario-imprimir { white-space: normal; text-align: left; max-width: 100%; }
