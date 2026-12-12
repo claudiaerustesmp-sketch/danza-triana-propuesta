@@ -205,6 +205,24 @@
     ponerVista();
   }
 
+  /* ---------- Mapa: solo se carga al pulsar «Ver mapa» ---------- */
+  document.querySelectorAll("[data-cargar-mapa]").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      var caja = b.closest("[data-mapa]");
+      var f = document.createElement("iframe");
+      f.src = b.getAttribute("data-src");
+      f.title = "Mapa de Google con la ubicación de la escuela";
+      f.loading = "lazy";
+      f.referrerPolicy = "no-referrer-when-downgrade";
+      f.className = "mapa__iframe";
+      caja.innerHTML = "";
+      caja.appendChild(f);
+      caja.classList.add("mapa--cargado");
+      caja.focus();
+    });
+  });
+
   /* ---------- ¿Qué clase es para mí? ---------- */
   var elige = document.querySelector("[data-elige]");
   if (elige) {

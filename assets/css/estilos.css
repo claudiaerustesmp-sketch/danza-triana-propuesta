@@ -737,3 +737,21 @@ main > .cierre-gran { padding-inline: var(--lateral); }
 .llegar__parada { font-weight: 600; }
 .llegar__lineas { color: var(--texto-2); font-size: .9375rem; }
 .contacto__mapas ~ .contacto__subtitulo { margin-top: var(--e-6); }
+
+/* ---------- Mapa (Google Maps al pulsar) ---------- */
+.mapa { position: relative; overflow: hidden; border-radius: var(--r-l); border: 1px solid var(--linea); aspect-ratio: 4 / 3; background: #EDE6DB; }
+.mapa:focus { outline: none; }
+.mapa:focus-visible { outline: 3px solid var(--burdeos); outline-offset: 3px; }
+.mapa__fondo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapa__capa { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-3); padding: var(--e-6); text-align: center; }
+.mapa__direccion { font: 400 1.25rem/1.25 var(--serif); background: var(--fondo); padding: var(--e-1) var(--e-3); border-radius: var(--r-s); }
+.mapa__nota { max-width: 34ch; font-size: .8125rem; color: var(--texto); background: rgba(250, 248, 244, .92); padding: var(--e-2) var(--e-3); border-radius: var(--r-s); }
+.mapa__iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (min-width: 48rem) { .mapa { aspect-ratio: 16 / 10; } }
+.ubicacion__bus { margin-top: var(--e-4); color: var(--texto-2); }
+@media (min-width: 64rem) { .ubicacion { align-items: center; } }
+.contacto__mapa { padding-bottom: var(--e-12); }
+.contacto__mapa .mapa { aspect-ratio: 16 / 9; }
+@media (max-width: 47.99rem) { .contacto__mapa .mapa { aspect-ratio: 4 / 3; } }
+.ubicacion__texto .h2 { margin-bottom: var(--e-5); }
+@media (min-width: 64rem) { .contacto__mapa .mapa { aspect-ratio: 21 / 9; } }

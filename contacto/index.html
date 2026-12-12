@@ -25,7 +25,7 @@
   <link rel="preload" href="../assets/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/dm-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=20261212140803">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=20261212141255">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,7 +44,7 @@
     "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Monday", "opens": "16:30", "closes": "21:30" },{ "@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Tuesday", "opens": "16:30", "closes": "21:30" },{ "@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Wednesday", "opens": "16:30", "closes": "22:30" },{ "@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Thursday", "opens": "16:30", "closes": "21:30" },{ "@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Friday", "opens": "16:30", "closes": "21:30" },{ "@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Saturday", "opens": "09:00", "closes": "13:30" }]
   }
   </script>
-  <script defer src="../assets/js/app.js?v=20261212140803"></script>
+  <script defer src="../assets/js/app.js?v=20261212141255"></script>
 </head>
 <body class=" con-barra">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -126,6 +126,24 @@
     
   </section>
 </div>
+
+<section class="contenedor contacto__mapa" aria-label="Mapa">
+  <div class="mapa" data-mapa tabindex="-1">
+  <svg class="mapa__fondo" aria-hidden="true" focusable="false" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="640" height="400" fill="#EDE6DB"/>
+    <g fill="#E3DACC"><rect x="30" y="28" width="150" height="96" rx="6"/><rect x="206" y="28" width="120" height="96" rx="6"/><rect x="352" y="28" width="250" height="96" rx="6"/><rect x="30" y="150" width="96" height="110" rx="6"/><rect x="152" y="150" width="174" height="110" rx="6"/><rect x="420" y="150" width="182" height="110" rx="6"/><rect x="30" y="286" width="210" height="90" rx="6"/><rect x="266" y="286" width="140" height="90" rx="6"/><rect x="432" y="286" width="170" height="90" rx="6"/></g>
+    <rect x="352" y="150" width="42" height="110" rx="6" fill="#D9E3D2"/>
+    <g stroke="#FAF8F4" stroke-width="10" fill="none" stroke-linecap="round"><path d="M0 137H640M0 273H640M193 0V400M339 0V400M407 0V400"/><path d="M-20 360C120 330 260 380 420 300S600 210 660 230" stroke-width="16"/></g>
+  </svg>
+  <div class="mapa__capa">
+    <svg class="mapa__pin" aria-hidden="true" width="36" height="44" viewBox="0 0 36 44"><path d="M18 43s15-14.6 15-25.5A15 15 0 0 0 3 17.5C3 28.4 18 43 18 43z" fill="#5C0F1D"/><circle cx="18" cy="17.5" r="5.5" fill="#FAF8F4"/></svg>
+    <p class="mapa__direccion">C/ Embalse, 1B · Fuenlabrada</p>
+    <a class="boton boton--principal boton--compacto" href="https://www.google.com/maps/search/?api=1&amp;query=Triana+Escuela+de+Danza+C.+Embalse+1+Fuenlabrada" rel="noopener" data-cargar-mapa data-src="https://www.google.com/maps?q=Triana%20Escuela%20de%20Danza%2C%20C.%20Embalse%201%2C%2028942%20Fuenlabrada&amp;z=16&amp;output=embed" data-evento="ver_mapa" data-origen="contacto">Ver mapa</a>
+    <p class="mapa__nota">Al pulsar se carga Google Maps, que puede usar cookies. <a href="../cookies/index.html">Más información</a></p>
+  </div>
+</div>
+
+</section>
 
 <section class="banda banda--suave cierre">
   <h2 class="h2">¿Quieres probar una clase?</h2>
