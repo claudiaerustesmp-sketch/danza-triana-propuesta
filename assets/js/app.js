@@ -387,6 +387,14 @@
   if (avisoDemo && location.hash === "#demo") avisoDemo.hidden = false;
 })();
 
+/* Cabecera con sombra al bajar (fuera de la portada, que tiene su propia cabecera) */
+(function () {
+  var cab = document.querySelector(".cabecera");
+  if (!cab || document.body.classList.contains("portada")) return;
+  var poner = function () { cab.classList.toggle("cabecera--bajada", window.scrollY > 8); };
+  poner(); window.addEventListener("scroll", poner, { passive: true });
+})();
+
 /* Portada: escena por capas (paralaje con el puntero y con el scroll) y cabecera transparente */
 (function () {
   var escena = document.querySelector("[data-escena]");
