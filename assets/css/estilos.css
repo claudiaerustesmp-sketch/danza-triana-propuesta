@@ -731,3 +731,9 @@ main > .cierre-gran { padding-inline: var(--lateral); }
 .llegar { display: grid; gap: var(--e-3); margin-top: var(--e-5); }
 .llegar dt { font-weight: 600; }
 .llegar dd { color: var(--texto-2); }
+.llegar { list-style: none; padding: 0; margin-top: var(--e-3); }
+.llegar li { display: flex; flex-direction: column; padding-block: var(--e-2); border-bottom: 1px solid var(--linea); }
+.llegar li:last-child { border-bottom: 0; }
+.llegar__parada { font-weight: 600; }
+.llegar__lineas { color: var(--texto-2); font-size: .9375rem; }
+.contacto__mapas ~ .contacto__subtitulo { margin-top: var(--e-6); }
