@@ -55,7 +55,8 @@
   function marcar(botones, valor) { botones.forEach(function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-filtro-publico") === valor)); }); }
   function coincide(el, estado) {
     return (estado.publico === "todos" || el.dataset.publico === estado.publico) &&
-      (!estado.disciplina || (el.dataset.disciplinas || "").split("|").indexOf(estado.disciplina) > -1);
+      (!estado.disciplina || (el.dataset.disciplinas || "").split("|").indexOf(estado.disciplina) > -1) &&
+      (!estado.grupo || (el.dataset.grupos || "").split("|").indexOf(estado.grupo) > -1);
   }
 
   /* ---------- Clases ---------- */
@@ -95,8 +96,17 @@
     var pestanas = document.querySelector("[data-dias]");
     var tabs = Array.prototype.slice.call(pestanas.querySelectorAll("[role=tab]"));
     var paneles = Array.prototype.slice.call(semana.querySelectorAll("[data-dia-panel]"));
-    var estadoH = { publico: "todos", disciplina: "" };
+    var estadoH = { publico: "todos", disciplina: "", grupo: "" };
     var selH = fh.querySelector("[data-filtro-disciplina]");
+    var selG = fh.querySelector("[data-filtro-grupo]");
+    var agenda = document.querySelector("[data-agenda]");
+    var vistas = document.querySelector("[data-vistas]");
+    var aviso = document.querySelector("[data-filtro-activo]");
+    var escritorio = window.matchMedia("(min-width: 64rem)");
+    var vista = "agenda";
+    try { vista = localStorage.getItem("triana-vista-horario") || "agenda"; } catch (e) {}
+    var grupoInicial = new URLSearchParams(location.search).get("grupo");
+    if (grupoInicial && selG.querySelector('option[value="' + grupoInicial + '"]')) { estadoH.grupo = grupoInicial; selG.value = grupoInicial; }
     var movil = window.matchMedia("(max-width: 47.99rem)");
     var activo = null;
     fh.hidden = false;
@@ -114,7 +124,31 @@
       });
       // En escritorio, los días sin resultados se ocultan; en móvil se mantiene el día elegido con su estado vacío
       paneles.forEach(function (p) { p.hidden = !movil.matches && p.classList.contains("dia--sin-clases"); });
+      if (agenda) agenda.querySelectorAll(".bloque").forEach(function (b) { b.hidden = !coincide(b, estadoH); });
+      if (aviso) {
+        var op = estadoH.grupo ? selG.options[selG.selectedIndex] : null;
+        aviso.textContent = op ? "Mostrando solo el horario de " + op.textContent : "";
+      }
     };
+    var ponerVista = function () {
+      var agendaActiva = escritorio.matches && vista === "agenda";
+      if (vistas) {
+        vistas.hidden = !escritorio.matches;
+        vistas.querySelectorAll("[data-vista]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vista") === vista)); });
+      }
+      if (agenda) agenda.hidden = !agendaActiva;
+      semana.hidden = agendaActiva;
+    };
+    if (vistas) vistas.querySelectorAll("[data-vista]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        vista = b.getAttribute("data-vista");
+        try { localStorage.setItem("triana-vista-horario", vista); } catch (e) {}
+        ponerVista(); medir("horario_vista", { vista: vista });
+      });
+    });
+    escritorio.addEventListener("change", ponerVista);
+    var imprimir = document.querySelector("[data-imprimir]");
+    if (imprimir) { imprimir.hidden = false; imprimir.addEventListener("click", function () { medir("horario_imprimir", {}); window.print(); }); }
     var seleccionar = function (dia, enfocar) {
       activo = dia;
       tabs.forEach(function (t) {
@@ -157,11 +191,18 @@
     });
     var botonesH = chips(fh, function (p) { estadoH.publico = p; aplicarH(); medir("filtro", { tipo: "publico", valor: p, pagina: "horario" }); });
     selH.addEventListener("change", function () { estadoH.disciplina = selH.value; aplicarH(); medir("filtro", { tipo: "estilo", valor: selH.value || "todos", pagina: "horario" }); });
+    var urlGrupo = function () {
+      var u = new URL(location.href);
+      if (estadoH.grupo) u.searchParams.set("grupo", estadoH.grupo); else u.searchParams.delete("grupo");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    };
+    selG.addEventListener("change", function () { estadoH.grupo = selG.value; urlGrupo(); aplicarH(); medir("filtro", { tipo: "grupo", valor: selG.value || "todos", pagina: "horario" }); });
     semana.querySelectorAll("[data-limpiar]").forEach(function (b) {
-      b.addEventListener("click", function () { estadoH = { publico: "todos", disciplina: "" }; selH.value = ""; marcar(botonesH, "todos"); aplicarH(); });
+      b.addEventListener("click", function () { estadoH = { publico: "todos", disciplina: "", grupo: "" }; selH.value = ""; selG.value = ""; urlGrupo(); marcar(botonesH, "todos"); aplicarH(); });
     });
     movil.addEventListener("change", modo);
     modo();
+    ponerVista();
   }
 
   /* ---------- Clase de prueba ---------- */

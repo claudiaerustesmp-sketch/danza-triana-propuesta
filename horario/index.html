@@ -25,7 +25,7 @@
   <link rel="preload" href="../assets/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/dm-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=20261212134011">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=20261212134547">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +40,7 @@
     "sameAs": ["https://www.instagram.com/escueladedanzatriana", "https://www.facebook.com/EscuelaDeDanzaTriana/"]
   }
   </script>
-  <script defer src="../assets/js/app.js?v=20261212134011"></script>
+  <script defer src="../assets/js/app.js?v=20261212134547"></script>
 </head>
 <body class=" con-barra">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -88,9 +88,15 @@
   </header>
 
   <main id="contenido" tabindex="-1">
-    <div class="cabeza-pagina">
-  <h1 class="h1">Horario</h1>
-  <p class="secundario">Todas las clases de la semana. Toca una clase para ver su grupo.</p>
+    <div class="cabeza-pagina cabeza-pagina--horario">
+  <div>
+    <h1 class="h1">Horario</h1>
+    <p class="secundario">Curso 2026/27. Todas las clases de la semana; toca una clase para ver su grupo.</p>
+  </div>
+  <button type="button" class="boton boton--secundario boton--compacto horario-imprimir" data-imprimir hidden>
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/></svg>
+    Imprimir o guardar en PDF
+  </button>
 </div>
 
 <div class="horario-controles">
@@ -104,6 +110,16 @@
       <button type="button" class="chip" aria-pressed="false" data-filtro-publico="infantil">Niñas y niños</button>
       <button type="button" class="chip" aria-pressed="false" data-filtro-publico="adultos">Adultos</button>
     </div>
+    <label class="selector">
+      <span class="visualmente-oculto">Grupo</span>
+      <select data-filtro-grupo>
+        <option value="">Grupos: todos</option>
+        <optgroup label="Niñas y niños"><option value="iniciacion">Iniciación</option><option value="preparatorio">Preparatorio</option><option value="primero">1.º curso</option><option value="tercero-y-cuarto">3.º y 4.º curso</option><option value="quinto-y-sexto">5.º y 6.º curso</option><option value="septimo">7.º curso</option><option value="carrera-flamenco">Carrera de flamenco</option><option value="danza-urbana-peques">Danza urbana peques</option><option value="contemporaneo-infantil">Contemporáneo infantil</option><option value="puntas">Puntas</option>
+        </optgroup>
+        <optgroup label="Adultos"><option value="danza-urbana-mayores">Danza urbana mayores</option><option value="ballet-adultos">Ballet para adultas</option><option value="compas">Compás</option><option value="alma">Alma</option><option value="canasteras">Canasteras</option><option value="flamencuras">Flamencuras</option><option value="samencuras">Samencuras</option><option value="folkloricas">Folklóricas</option><option value="sevillanas">Sevillanas</option><option value="bata-y-manton">Bata y mantón</option><option value="flamenco-avanzado">Flamenco avanzado</option><option value="taller-coreografico">Taller coreográfico</option>
+        </optgroup>
+      </select>
+    </label>
     <label class="selector">
       <span class="visualmente-oculto">Estilo de danza</span>
       <select data-filtro-disciplina>
@@ -122,6 +138,513 @@
   </div>
 </div>
 
+<p class="horario-filtro-activo" data-filtro-activo aria-live="polite"></p>
+<div class="vistas" data-vistas hidden>
+  <div class="chips" role="group" aria-label="Vista del horario">
+    <button type="button" class="chip" aria-pressed="true" data-vista="agenda">Agenda por horas</button>
+    <button type="button" class="chip" aria-pressed="false" data-vista="lista">Lista por días</button>
+  </div>
+</div>
+
+<div class="agenda" data-agenda hidden>
+  <div class="agenda__horas" aria-hidden="true" style="--desde:900;--hasta:1350"><span style="--m:900">15:00</span><span style="--m:960">16:00</span><span style="--m:1020">17:00</span><span style="--m:1080">18:00</span><span style="--m:1140">19:00</span><span style="--m:1200">20:00</span><span style="--m:1260">21:00</span><span style="--m:1320">22:00</span>
+  </div>
+  <section class="agenda__dia" aria-labelledby="ag-L" style="--desde:900;--hasta:1350;--carriles:3" data-agenda-dia="L">
+    <h2 id="ag-L" class="agenda__nombre">Lunes</h2>
+    <ul class="agenda__pista">
+      <li class="bloque bloque--infantil" style="--a:930;--b:1020;--carril:0" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto|septimo">
+        <a href="../clases/quinto-y-sexto/index.html" title="15:30–17:00 · Estilizada · Grupo 5.º, 6.º y 7.º" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">15:30–17:00</span>
+          <span class="bloque__clase">Estilizada</span>
+          <span class="bloque__grupo">5.º, 6.º y 7.º<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:0" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
+        <a href="../clases/quinto-y-sexto/index.html" title="17:00–18:00 · Folklore · Grupo 5.º y 6.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Folklore</span>
+          <span class="bloque__grupo">5.º y 6.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:1" data-publico="infantil" data-disciplinas="Flamenco" data-grupos="carrera-flamenco">
+        <a href="../clases/carrera-flamenco/index.html" title="17:00–18:00 · Flamenco · 5.º de carrera · Grupo Carrera de flamenco" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Flamenco · 5.º de carrera</span>
+          <span class="bloque__grupo">Carrera de flamenco<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1035;--b:1095;--carril:2" data-publico="infantil" data-disciplinas="Danza española|Ballet" data-grupos="iniciacion">
+        <a href="../clases/iniciacion/index.html" title="17:15–18:15 · Danza española · Grupo Iniciación" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:15–18:15</span>
+          <span class="bloque__clase">Danza española</span>
+          <span class="bloque__grupo">Iniciación<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1110;--carril:0" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco" data-grupos="primero">
+        <a href="../clases/primero/index.html" title="18:00–18:30 · Folklore · Grupo 1.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–18:30</span>
+          <span class="bloque__clase">Folklore</span>
+          <span class="bloque__grupo">1.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1140;--carril:1" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="18:00–19:00 · Estilizada · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–19:00</span>
+          <span class="bloque__clase">Estilizada</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1110;--b:1170;--carril:0" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco" data-grupos="primero">
+        <a href="../clases/primero/index.html" title="18:30–19:30 · Danza española · Grupo 1.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:30–19:30</span>
+          <span class="bloque__clase">Danza española</span>
+          <span class="bloque__grupo">1.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1140;--b:1200;--carril:1" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="19:00–20:00 · Folklore · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:00–20:00</span>
+          <span class="bloque__clase">Folklore</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1140;--b:1200;--carril:2" data-publico="infantil" data-disciplinas="Flamenco" data-grupos="carrera-flamenco">
+        <a href="../clases/carrera-flamenco/index.html" title="19:00–20:00 · Flamenco · 3.º y 4.º de carrera · Grupo Carrera de flamenco" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:00–20:00</span>
+          <span class="bloque__clase">Flamenco · 3.º y 4.º de carrera</span>
+          <span class="bloque__grupo">Carrera de flamenco<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1200;--b:1290;--carril:0" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="compas">
+        <a href="../clases/compas/index.html" title="20:00–21:30 · Flamenco · Grupo Compás" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">20:00–21:30</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">Compás<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1200;--b:1290;--carril:1" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="alma">
+        <a href="../clases/alma/index.html" title="20:00–21:30 · Flamenco · Grupo Alma" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">20:00–21:30</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">Alma<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1200;--b:1260;--carril:2" data-publico="adultos" data-disciplinas="Folklore" data-grupos="folkloricas">
+        <a href="../clases/folkloricas/index.html" title="20:00–21:00 · Folklore · Grupo Folklóricas" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">20:00–21:00</span>
+          <span class="bloque__clase">Folklore</span>
+          <span class="bloque__grupo">Folklóricas<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="agenda__dia" aria-labelledby="ag-M" style="--desde:900;--hasta:1350;--carriles:3" data-agenda-dia="M">
+    <h2 id="ag-M" class="agenda__nombre">Martes</h2>
+    <ul class="agenda__pista">
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:0" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco" data-grupos="primero">
+        <a href="../clases/primero/index.html" title="17:00–18:00 · Escuela bolera · Grupo 1.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Escuela bolera</span>
+          <span class="bloque__grupo">1.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:1" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="17:00–18:00 · Ballet · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1035;--b:1095;--carril:2" data-publico="infantil" data-disciplinas="Danza urbana" data-grupos="danza-urbana-peques">
+        <a href="../clases/danza-urbana-peques/index.html" title="17:15–18:15 · Danza urbana · Grupo Danza urbana peques" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:15–18:15</span>
+          <span class="bloque__clase">Danza urbana</span>
+          <span class="bloque__grupo">Danza urbana peques<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1140;--carril:0" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="18:00–19:00 · Escuela bolera · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–19:00</span>
+          <span class="bloque__clase">Escuela bolera</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1140;--carril:1" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
+        <a href="../clases/quinto-y-sexto/index.html" title="18:00–19:00 · Ballet · Grupo 5.º y 6.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–19:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">5.º y 6.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1095;--b:1155;--carril:2" data-publico="adultos" data-disciplinas="Danza urbana" data-grupos="danza-urbana-mayores">
+        <a href="../clases/danza-urbana-mayores/index.html" title="18:15–19:15 · Danza urbana · Grupo Danza urbana mayores" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:15–19:15</span>
+          <span class="bloque__clase">Danza urbana</span>
+          <span class="bloque__grupo">Danza urbana mayores<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1140;--b:1200;--carril:0" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
+        <a href="../clases/quinto-y-sexto/index.html" title="19:00–20:00 · Escuela bolera · Grupo 5.º y 6.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:00–20:00</span>
+          <span class="bloque__clase">Escuela bolera</span>
+          <span class="bloque__grupo">5.º y 6.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1140;--b:1200;--carril:1" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
+        <a href="../clases/septimo/index.html" title="19:00–20:00 · Ballet · Grupo 7.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:00–20:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">7.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1155;--b:1200;--carril:2" data-publico="infantil" data-disciplinas="Flamenco" data-grupos="carrera-flamenco">
+        <a href="../clases/carrera-flamenco/index.html" title="19:15–20:00 · Flamenco · 1.º de carrera · Grupo Carrera de flamenco" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:15–20:00</span>
+          <span class="bloque__clase">Flamenco · 1.º de carrera</span>
+          <span class="bloque__grupo">Carrera de flamenco<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1200;--b:1290;--carril:0" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
+        <a href="../clases/septimo/index.html" title="20:00–21:30 · Escuela bolera · Grupo 7.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">20:00–21:30</span>
+          <span class="bloque__clase">Escuela bolera</span>
+          <span class="bloque__grupo">7.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1200;--b:1260;--carril:1" data-publico="adultos" data-disciplinas="Ballet" data-grupos="ballet-adultos">
+        <a href="../clases/ballet-adultos/index.html" title="20:00–21:00 · Ballet · Grupo Ballet para adultas" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">20:00–21:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">Ballet para adultas<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1200;--b:1260;--carril:2" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="canasteras">
+        <a href="../clases/canasteras/index.html" title="20:00–21:00 · Flamenco · Grupo Canasteras" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">20:00–21:00</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">Canasteras<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1275;--b:1350;--carril:1" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="flamencuras">
+        <a href="../clases/flamencuras/index.html" title="21:15–22:30 · Flamenco · Grupo Flamencuras" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">21:15–22:30</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">Flamencuras<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="agenda__dia" aria-labelledby="ag-X" style="--desde:900;--hasta:1350;--carriles:3" data-agenda-dia="X">
+    <h2 id="ag-X" class="agenda__nombre">Miércoles</h2>
+    <ul class="agenda__pista">
+      <li class="bloque bloque--infantil" style="--a:960;--b:1020;--carril:0" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
+        <a href="../clases/quinto-y-sexto/index.html" title="16:00–17:00 · Ballet · Grupo 5.º y 6.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">16:00–17:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">5.º y 6.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:0" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco" data-grupos="primero">
+        <a href="../clases/primero/index.html" title="17:00–18:00 · Ballet · Grupo 1.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">1.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:1" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
+        <a href="../clases/quinto-y-sexto/index.html" title="17:00–18:00 · Flamenco · Grupo 5.º y 6.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">5.º y 6.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1035;--b:1095;--carril:2" data-publico="infantil" data-disciplinas="Danza española|Ballet" data-grupos="iniciacion">
+        <a href="../clases/iniciacion/index.html" title="17:15–18:15 · Ballet · Grupo Iniciación" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:15–18:15</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">Iniciación<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1140;--carril:0" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="18:00–19:00 · Ballet · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–19:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1140;--carril:1" data-publico="infantil" data-disciplinas="Flamenco" data-grupos="carrera-flamenco">
+        <a href="../clases/carrera-flamenco/index.html" title="18:00–19:00 · Flamenco · 4.º y 5.º de carrera · Grupo Carrera de flamenco" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–19:00</span>
+          <span class="bloque__clase">Flamenco · 4.º y 5.º de carrera</span>
+          <span class="bloque__grupo">Carrera de flamenco<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1095;--b:1155;--carril:2" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco" data-grupos="preparatorio|primero">
+        <a href="../clases/preparatorio/index.html" title="18:15–19:15 · Estilizada · Grupo Preparatorio y 1.º" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:15–19:15</span>
+          <span class="bloque__clase">Estilizada</span>
+          <span class="bloque__grupo">Preparatorio y 1.º<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1140;--b:1200;--carril:0" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="19:00–20:00 · Flamenco · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:00–20:00</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1140;--b:1200;--carril:1" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
+        <a href="../clases/septimo/index.html" title="19:00–20:00 · Ballet · Grupo 7.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:00–20:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">7.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1155;--b:1215;--carril:2" data-publico="adultos" data-disciplinas="Sevillanas" data-grupos="sevillanas">
+        <a href="../clases/sevillanas/index.html" title="19:15–20:15 · Sevillanas · Grupo Sevillanas" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:15–20:15</span>
+          <span class="bloque__clase">Sevillanas</span>
+          <span class="bloque__grupo">Sevillanas<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1200;--b:1260;--carril:0" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
+        <a href="../clases/septimo/index.html" title="20:00–21:00 · Flamenco · Grupo 7.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">20:00–21:00</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">7.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1260;--b:1320;--carril:0" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="taller-coreografico">
+        <a href="../clases/taller-coreografico/index.html" title="21:00–22:00 · Taller coreográfico · Grupo Taller coreográfico" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">21:00–22:00</span>
+          <span class="bloque__clase">Taller coreográfico</span>
+          <span class="bloque__grupo">Taller coreográfico<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="agenda__dia" aria-labelledby="ag-J" style="--desde:900;--hasta:1350;--carriles:3" data-agenda-dia="J">
+    <h2 id="ag-J" class="agenda__nombre">Jueves</h2>
+    <ul class="agenda__pista">
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:0" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco" data-grupos="preparatorio">
+        <a href="../clases/preparatorio/index.html" title="17:00–18:00 · Danza española · Grupo Preparatorio" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Danza española</span>
+          <span class="bloque__grupo">Preparatorio<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:1" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco" data-grupos="preparatorio|primero">
+        <a href="../clases/preparatorio/index.html" title="17:00–18:00 · Ballet · Grupo Preparatorio y 1.º" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">Preparatorio y 1.º<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:2" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto|septimo">
+        <a href="../clases/quinto-y-sexto/index.html" title="17:00–18:00 · Contemporáneo para danza española · Grupo 5.º, 6.º y 7.º" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Contemporáneo para danza española</span>
+          <span class="bloque__grupo">5.º, 6.º y 7.º<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1140;--carril:0" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco" data-grupos="preparatorio|primero">
+        <a href="../clases/preparatorio/index.html" title="18:00–19:00 · Flamenco · Grupo Preparatorio y 1.º" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–19:00</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">Preparatorio y 1.º<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1140;--carril:1" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="18:00–19:00 · Escuela bolera · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–19:00</span>
+          <span class="bloque__clase">Escuela bolera</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1140;--carril:2" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto|septimo">
+        <a href="../clases/quinto-y-sexto/index.html" title="18:00–19:00 · Ballet · Grupo 5.º, 6.º y 7.º" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–19:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">5.º, 6.º y 7.º<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1140;--b:1200;--carril:0" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="19:00–20:00 · Flamenco · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:00–20:00</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1140;--b:1200;--carril:1" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
+        <a href="../clases/quinto-y-sexto/index.html" title="19:00–20:00 · Escuela bolera · Grupo 5.º y 6.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:00–20:00</span>
+          <span class="bloque__clase">Escuela bolera</span>
+          <span class="bloque__grupo">5.º y 6.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1140;--b:1215;--carril:2" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
+        <a href="../clases/septimo/index.html" title="19:00–20:15 · Escuela bolera · Grupo 7.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:00–20:15</span>
+          <span class="bloque__clase">Escuela bolera</span>
+          <span class="bloque__grupo">7.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1215;--b:1290;--carril:0" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="flamencuras">
+        <a href="../clases/flamencuras/index.html" title="20:15–21:30 · Flamenco · Grupo Flamencuras" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">20:15–21:30</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">Flamencuras<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1230;--b:1290;--carril:1" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
+        <a href="../clases/septimo/index.html" title="20:30–21:30 · Folklore · Grupo 7.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">20:30–21:30</span>
+          <span class="bloque__clase">Folklore</span>
+          <span class="bloque__grupo">7.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="agenda__dia" aria-labelledby="ag-V" style="--desde:900;--hasta:1350;--carriles:3" data-agenda-dia="V">
+    <h2 id="ag-V" class="agenda__nombre">Viernes</h2>
+    <ul class="agenda__pista">
+      <li class="bloque bloque--infantil" style="--a:960;--b:1020;--carril:0" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
+        <a href="../clases/septimo/index.html" title="16:00–17:00 · Ballet · Grupo 7.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">16:00–17:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">7.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:0" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="17:00–18:00 · Ballet · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1020;--b:1080;--carril:1" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
+        <a href="../clases/septimo/index.html" title="17:00–18:00 · Flamenco · Grupo 7.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">7.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1020;--b:1080;--carril:2" data-publico="adultos" data-disciplinas="Danza urbana" data-grupos="danza-urbana-mayores">
+        <a href="../clases/danza-urbana-mayores/index.html" title="17:00–18:00 · Danza urbana · Grupo Danza urbana mayores" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">17:00–18:00</span>
+          <span class="bloque__clase">Danza urbana</span>
+          <span class="bloque__grupo">Danza urbana mayores<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1140;--carril:0" data-publico="infantil" data-disciplinas="Danza urbana" data-grupos="danza-urbana-peques">
+        <a href="../clases/danza-urbana-peques/index.html" title="18:00–19:00 · Danza urbana · Grupo Danza urbana peques" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–19:00</span>
+          <span class="bloque__clase">Danza urbana</span>
+          <span class="bloque__grupo">Danza urbana peques<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1080;--b:1140;--carril:1" data-publico="infantil" data-disciplinas="Contemporáneo" data-grupos="contemporaneo-infantil">
+        <a href="../clases/contemporaneo-infantil/index.html" title="18:00–19:00 · Contemporáneo · Grupo Contemporáneo infantil" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–19:00</span>
+          <span class="bloque__clase">Contemporáneo</span>
+          <span class="bloque__grupo">Contemporáneo infantil<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1080;--b:1110;--carril:2" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="bata-y-manton">
+        <a href="../clases/bata-y-manton/index.html" title="18:00–18:30 · Bata y mantón · Grupo Bata y mantón" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:00–18:30</span>
+          <span class="bloque__clase">Bata y mantón</span>
+          <span class="bloque__grupo">Bata y mantón<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1110;--b:1170;--carril:2" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
+        <a href="../clases/quinto-y-sexto/index.html" title="18:30–19:30 · Flamenco · Grupo 5.º y 6.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">18:30–19:30</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">5.º y 6.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:1170;--b:1230;--carril:0" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
+        <a href="../clases/quinto-y-sexto/index.html" title="19:30–20:30 · Ballet · Grupo 5.º y 6.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">19:30–20:30</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">5.º y 6.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:1200;--b:1260;--carril:1" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="canasteras">
+        <a href="../clases/canasteras/index.html" title="20:00–21:00 · Flamenco · Grupo Canasteras" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">20:00–21:00</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">Canasteras<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+    </ul>
+  </section><p class="agenda__separador">Sábado por la mañana</p>
+  <div class="agenda__horas" aria-hidden="true" style="--desde:540;--hasta:810"><span style="--m:540">9:00</span><span style="--m:600">10:00</span><span style="--m:660">11:00</span><span style="--m:720">12:00</span><span style="--m:780">13:00</span>
+  </div>
+  <section class="agenda__dia" aria-labelledby="ag-S" style="--desde:540;--hasta:810;--carriles:3" data-agenda-dia="S">
+    <h2 id="ag-S" class="agenda__nombre">Sábado</h2>
+    <ul class="agenda__pista">
+      <li class="bloque bloque--infantil" style="--a:555;--b:630;--carril:0" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="9:15–10:30 · Estilizada · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">9:15–10:30</span>
+          <span class="bloque__clase">Estilizada</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:555;--b:630;--carril:1" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto|septimo">
+        <a href="../clases/quinto-y-sexto/index.html" title="9:15–10:30 · Ballet · Grupo 5.º, 6.º y 7.º" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">9:15–10:30</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">5.º, 6.º y 7.º<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:630;--b:690;--carril:0" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
+        <a href="../clases/tercero-y-cuarto/index.html" title="10:30–11:30 · Ballet · Grupo 3.º y 4.º curso" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">10:30–11:30</span>
+          <span class="bloque__clase">Ballet</span>
+          <span class="bloque__grupo">3.º y 4.º curso<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:630;--b:720;--carril:1" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto|septimo">
+        <a href="../clases/quinto-y-sexto/index.html" title="10:30–12:00 · Estilizada · Grupo 5.º, 6.º y 7.º" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">10:30–12:00</span>
+          <span class="bloque__clase">Estilizada</span>
+          <span class="bloque__grupo">5.º, 6.º y 7.º<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:645;--b:720;--carril:2" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="samencuras">
+        <a href="../clases/samencuras/index.html" title="10:45–12:00 · Flamenco medio · Grupo Samencuras" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">10:45–12:00</span>
+          <span class="bloque__clase">Flamenco medio</span>
+          <span class="bloque__grupo">Samencuras<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:690;--b:720;--carril:0" data-publico="infantil" data-disciplinas="Ballet" data-grupos="puntas">
+        <a href="../clases/puntas/index.html" title="11:30–12:00 · Puntas · iniciación · Grupo Puntas" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">11:30–12:00</span>
+          <span class="bloque__clase">Puntas · iniciación</span>
+          <span class="bloque__grupo">Puntas<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--infantil" style="--a:735;--b:780;--carril:0" data-publico="infantil" data-disciplinas="Ballet" data-grupos="puntas">
+        <a href="../clases/puntas/index.html" title="12:15–13:00 · Puntas · avanzado · Grupo Puntas" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">12:15–13:00</span>
+          <span class="bloque__clase">Puntas · avanzado</span>
+          <span class="bloque__grupo">Puntas<span class="visualmente-oculto">, niñas y niños</span></span>
+        </a>
+      </li>
+      <li class="bloque bloque--adultos" style="--a:735;--b:795;--carril:1" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="flamenco-avanzado">
+        <a href="../clases/flamenco-avanzado/index.html" title="12:15–13:15 · Flamenco · Grupo Flamenco avanzado" data-evento="ver_ficha" data-origen="agenda">
+          <span class="bloque__hora">12:15–13:15</span>
+          <span class="bloque__clase">Flamenco</span>
+          <span class="bloque__grupo">Flamenco avanzado<span class="visualmente-oculto">, adultos</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</div>
+
 <div class="dias-pestanas" data-dias hidden>
   <div class="dias-pestanas__lista" role="tablist" aria-label="Día de la semana">
     <button type="button" role="tab" id="tab-L" aria-controls="dia-panel-L" aria-selected="false" tabindex="-1" data-dia="L"><span class="dias-pestanas__corto" aria-hidden="true">Lun</span><span class="visualmente-oculto">Lunes</span><span class="dias-pestanas__num" data-num-dia="L">12</span></button>
@@ -137,100 +660,88 @@
   <section class="dia" id="dia-panel-L" aria-labelledby="dia-L" data-dia-panel="L">
     <h2 id="dia-L" class="dia__nombre">Lunes <span class="dia__total" data-total>12 clases</span></h2>
     <ul class="dia__lista">
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto|septimo">
         <span class="sesion__hora">15:30<span class="sesion__fin">–17:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Estilizada</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º, 6.º y 7.º</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º, 6.º y 7.º</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Folklore</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Flamenco" data-grupos="carrera-flamenco">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco · 5.º de carrera</span>
-          <a class="sesion__grupo" href="../clases/carrera-flamenco/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Carrera de flamenco</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/carrera-flamenco/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Carrera de flamenco</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Ballet">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Ballet" data-grupos="iniciacion">
         <span class="sesion__hora">17:15<span class="sesion__fin">–18:15</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Danza española</span>
-          <a class="sesion__grupo" href="../clases/iniciacion/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Iniciación</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/iniciacion/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Iniciación</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco" data-grupos="primero">
         <span class="sesion__hora">18:00<span class="sesion__fin">–18:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Folklore</span>
-          <a class="sesion__grupo" href="../clases/primero/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 1.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/primero/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 1.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">18:00<span class="sesion__fin">–19:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Estilizada</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco" data-grupos="primero">
         <span class="sesion__hora">18:30<span class="sesion__fin">–19:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Danza española</span>
-          <a class="sesion__grupo" href="../clases/primero/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 1.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/primero/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 1.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">19:00<span class="sesion__fin">–20:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Folklore</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Flamenco" data-grupos="carrera-flamenco">
         <span class="sesion__hora">19:00<span class="sesion__fin">–20:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco · 3.º y 4.º de carrera</span>
-          <a class="sesion__grupo" href="../clases/carrera-flamenco/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Carrera de flamenco</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/carrera-flamenco/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Carrera de flamenco</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="compas">
         <span class="sesion__hora">20:00<span class="sesion__fin">–21:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/compas/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Compás</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/compas/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Compás</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="alma">
         <span class="sesion__hora">20:00<span class="sesion__fin">–21:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/alma/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Alma</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/alma/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Alma</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Folklore">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Folklore" data-grupos="folkloricas">
         <span class="sesion__hora">20:00<span class="sesion__fin">–21:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Folklore</span>
-          <a class="sesion__grupo" href="../clases/folkloricas/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Folklóricas</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/folkloricas/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Folklóricas</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
     </ul>
@@ -242,108 +753,95 @@
   <section class="dia" id="dia-panel-M" aria-labelledby="dia-M" data-dia-panel="M">
     <h2 id="dia-M" class="dia__nombre">Martes <span class="dia__total" data-total>13 clases</span></h2>
     <ul class="dia__lista">
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco" data-grupos="primero">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Escuela bolera</span>
-          <a class="sesion__grupo" href="../clases/primero/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 1.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/primero/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 1.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza urbana">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza urbana" data-grupos="danza-urbana-peques">
         <span class="sesion__hora">17:15<span class="sesion__fin">–18:15</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Danza urbana</span>
-          <a class="sesion__grupo" href="../clases/danza-urbana-peques/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Danza urbana peques</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/danza-urbana-peques/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Danza urbana peques</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">18:00<span class="sesion__fin">–19:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Escuela bolera</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
         <span class="sesion__hora">18:00<span class="sesion__fin">–19:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Danza urbana">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Danza urbana" data-grupos="danza-urbana-mayores">
         <span class="sesion__hora">18:15<span class="sesion__fin">–19:15</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Danza urbana</span>
-          <a class="sesion__grupo" href="../clases/danza-urbana-mayores/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Danza urbana mayores</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/danza-urbana-mayores/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Danza urbana mayores</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
         <span class="sesion__hora">19:00<span class="sesion__fin">–20:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Escuela bolera</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
         <span class="sesion__hora">19:00<span class="sesion__fin">–20:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Flamenco" data-grupos="carrera-flamenco">
         <span class="sesion__hora">19:15<span class="sesion__fin">–20:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco · 1.º de carrera</span>
-          <a class="sesion__grupo" href="../clases/carrera-flamenco/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Carrera de flamenco</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/carrera-flamenco/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Carrera de flamenco</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
         <span class="sesion__hora">20:00<span class="sesion__fin">–21:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Escuela bolera</span>
-          <a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Ballet">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Ballet" data-grupos="ballet-adultos">
         <span class="sesion__hora">20:00<span class="sesion__fin">–21:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/ballet-adultos/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Ballet para adultas</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/ballet-adultos/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Ballet para adultas</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="canasteras">
         <span class="sesion__hora">20:00<span class="sesion__fin">–21:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/canasteras/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Canasteras</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/canasteras/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Canasteras</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="flamencuras">
         <span class="sesion__hora">21:15<span class="sesion__fin">–22:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/flamencuras/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Flamencuras</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/flamencuras/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Flamencuras</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
     </ul>
@@ -355,100 +853,88 @@
   <section class="dia" id="dia-panel-X" aria-labelledby="dia-X" data-dia-panel="X">
     <h2 id="dia-X" class="dia__nombre">Miércoles <span class="dia__total" data-total>12 clases</span></h2>
     <ul class="dia__lista">
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
         <span class="sesion__hora">16:00<span class="sesion__fin">–17:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco" data-grupos="primero">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/primero/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 1.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/primero/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 1.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Ballet">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Ballet" data-grupos="iniciacion">
         <span class="sesion__hora">17:15<span class="sesion__fin">–18:15</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/iniciacion/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Iniciación</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/iniciacion/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Iniciación</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">18:00<span class="sesion__fin">–19:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Flamenco" data-grupos="carrera-flamenco">
         <span class="sesion__hora">18:00<span class="sesion__fin">–19:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco · 4.º y 5.º de carrera</span>
-          <a class="sesion__grupo" href="../clases/carrera-flamenco/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Carrera de flamenco</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/carrera-flamenco/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Carrera de flamenco</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco" data-grupos="preparatorio|primero">
         <span class="sesion__hora">18:15<span class="sesion__fin">–19:15</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Estilizada</span>
-          <a class="sesion__grupo" href="../clases/preparatorio/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Preparatorio y 1.º</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/preparatorio/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Preparatorio y 1.º</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">19:00<span class="sesion__fin">–20:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
         <span class="sesion__hora">19:00<span class="sesion__fin">–20:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Sevillanas">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Sevillanas" data-grupos="sevillanas">
         <span class="sesion__hora">19:15<span class="sesion__fin">–20:15</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Sevillanas</span>
-          <a class="sesion__grupo" href="../clases/sevillanas/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Sevillanas</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/sevillanas/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Sevillanas</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
         <span class="sesion__hora">20:00<span class="sesion__fin">–21:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="taller-coreografico">
         <span class="sesion__hora">21:00<span class="sesion__fin">–22:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Taller coreográfico</span>
-          <a class="sesion__grupo" href="../clases/taller-coreografico/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Taller coreográfico</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/taller-coreografico/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Taller coreográfico</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
     </ul>
@@ -460,92 +946,81 @@
   <section class="dia" id="dia-panel-J" aria-labelledby="dia-J" data-dia-panel="J">
     <h2 id="dia-J" class="dia__nombre">Jueves <span class="dia__total" data-total>11 clases</span></h2>
     <ul class="dia__lista">
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco" data-grupos="preparatorio">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Danza española</span>
-          <a class="sesion__grupo" href="../clases/preparatorio/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Preparatorio</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/preparatorio/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Preparatorio</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco" data-grupos="preparatorio|primero">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/preparatorio/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Preparatorio y 1.º</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/preparatorio/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Preparatorio y 1.º</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto|septimo">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Contemporáneo para danza española</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º, 6.º y 7.º</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º, 6.º y 7.º</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco" data-grupos="preparatorio|primero">
         <span class="sesion__hora">18:00<span class="sesion__fin">–19:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/preparatorio/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Preparatorio y 1.º</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/preparatorio/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Preparatorio y 1.º</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">18:00<span class="sesion__fin">–19:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Escuela bolera</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto|septimo">
         <span class="sesion__hora">18:00<span class="sesion__fin">–19:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º, 6.º y 7.º</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º, 6.º y 7.º</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">19:00<span class="sesion__fin">–20:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
         <span class="sesion__hora">19:00<span class="sesion__fin">–20:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Escuela bolera</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
         <span class="sesion__hora">19:00<span class="sesion__fin">–20:15</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Escuela bolera</span>
-          <a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="flamencuras">
         <span class="sesion__hora">20:15<span class="sesion__fin">–21:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/flamencuras/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Flamencuras</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/flamencuras/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Flamencuras</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
         <span class="sesion__hora">20:30<span class="sesion__fin">–21:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Folklore</span>
-          <a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
     </ul>
@@ -557,84 +1032,74 @@
   <section class="dia" id="dia-panel-V" aria-labelledby="dia-V" data-dia-panel="V">
     <h2 id="dia-V" class="dia__nombre">Viernes <span class="dia__total" data-total>10 clases</span></h2>
     <ul class="dia__lista">
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
         <span class="sesion__hora">16:00<span class="sesion__fin">–17:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" data-grupos="septimo">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 7.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Danza urbana">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Danza urbana" data-grupos="danza-urbana-mayores">
         <span class="sesion__hora">17:00<span class="sesion__fin">–18:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Danza urbana</span>
-          <a class="sesion__grupo" href="../clases/danza-urbana-mayores/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Danza urbana mayores</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/danza-urbana-mayores/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Danza urbana mayores</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza urbana">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Danza urbana" data-grupos="danza-urbana-peques">
         <span class="sesion__hora">18:00<span class="sesion__fin">–19:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Danza urbana</span>
-          <a class="sesion__grupo" href="../clases/danza-urbana-peques/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Danza urbana peques</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/danza-urbana-peques/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Danza urbana peques</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Contemporáneo" data-grupos="contemporaneo-infantil">
         <span class="sesion__hora">18:00<span class="sesion__fin">–19:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Contemporáneo</span>
-          <a class="sesion__grupo" href="../clases/contemporaneo-infantil/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Contemporáneo infantil</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/contemporaneo-infantil/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Contemporáneo infantil</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="bata-y-manton">
         <span class="sesion__hora">18:00<span class="sesion__fin">–18:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Bata y mantón</span>
-          <a class="sesion__grupo" href="../clases/bata-y-manton/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Bata y mantón</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/bata-y-manton/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Bata y mantón</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
         <span class="sesion__hora">18:30<span class="sesion__fin">–19:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto">
         <span class="sesion__hora">19:30<span class="sesion__fin">–20:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º y 6.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="canasteras">
         <span class="sesion__hora">20:00<span class="sesion__fin">–21:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/canasteras/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Canasteras</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/canasteras/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Canasteras</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
     </ul>
@@ -646,68 +1111,60 @@
   <section class="dia" id="dia-panel-S" aria-labelledby="dia-S" data-dia-panel="S">
     <h2 id="dia-S" class="dia__nombre">Sábado <span class="dia__total" data-total>8 clases</span></h2>
     <ul class="dia__lista">
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">9:15<span class="sesion__fin">–10:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Estilizada</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto|septimo">
         <span class="sesion__hora">9:15<span class="sesion__fin">–10:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º, 6.º y 7.º</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º, 6.º y 7.º</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" data-grupos="tercero-y-cuarto">
         <span class="sesion__hora">10:30<span class="sesion__fin">–11:30</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Ballet</span>
-          <a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 3.º y 4.º curso</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" data-grupos="quinto-y-sexto|septimo">
         <span class="sesion__hora">10:30<span class="sesion__fin">–12:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Estilizada</span>
-          <a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º, 6.º y 7.º</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="horario">Grupo 5.º, 6.º y 7.º</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="samencuras">
         <span class="sesion__hora">10:45<span class="sesion__fin">–12:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco medio</span>
-          <a class="sesion__grupo" href="../clases/samencuras/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Samencuras</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/samencuras/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Samencuras</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Ballet">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Ballet" data-grupos="puntas">
         <span class="sesion__hora">11:30<span class="sesion__fin">–12:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Puntas · iniciación</span>
-          <a class="sesion__grupo" href="../clases/puntas/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Puntas</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/puntas/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Puntas</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Ballet">
+      <li class="sesion sesion--infantil" data-publico="infantil" data-disciplinas="Ballet" data-grupos="puntas">
         <span class="sesion__hora">12:15<span class="sesion__fin">–13:00</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Puntas · avanzado</span>
-          <a class="sesion__grupo" href="../clases/puntas/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Puntas</a>
-          <span class="sesion__publico">Niñas y niños</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/puntas/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Puntas</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Niñas y niños</span></span>
         </span>
       </li>
-      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco">
+      <li class="sesion sesion--adultos" data-publico="adultos" data-disciplinas="Flamenco" data-grupos="flamenco-avanzado">
         <span class="sesion__hora">12:15<span class="sesion__fin">–13:15</span></span>
         <span class="sesion__cuerpo">
           <span class="sesion__clase">Flamenco</span>
-          <a class="sesion__grupo" href="../clases/flamenco-avanzado/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Flamenco avanzado</a>
-          <span class="sesion__publico">Adultos</span>
+          <span class="sesion__meta"><a class="sesion__grupo" href="../clases/flamenco-avanzado/index.html" data-evento="ver_ficha" data-origen="horario">Grupo Flamenco avanzado</a> <span aria-hidden="true">·</span> <span class="sesion__publico">Adultos</span></span>
         </span>
       </li>
     </ul>

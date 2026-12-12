@@ -582,3 +582,63 @@ main > .cierre-gran { padding-inline: var(--lateral); }
 .cierre-gran__tel { color: #FAF8F4; font-size: 1.0625rem; text-underline-offset: .2em; }
 .cierre-gran :focus-visible { outline: 3px solid #FAF8F4; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .cierre-gran__cta, .cierre-gran__cta span { transition: none; } }
+
+/* ---------- Horario: tarjetas compactas, agenda por horas e impresión ---------- */
+.cabeza-pagina--horario { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--e-4); }
+.horario-imprimir { gap: var(--e-2); }
+.dia__lista { gap: 4px; }
+.sesion { grid-template-columns: 52px minmax(0, 1fr); gap: var(--e-2); padding: 7px var(--e-3); }
+.sesion__hora { font-size: 1.125rem; }
+.sesion__fin { font-size: .75rem; }
+.sesion__clase { font-size: .9375rem; line-height: 1.3; }
+.sesion__meta { font-size: .8125rem; color: var(--texto-2); line-height: 1.4; }
+.sesion__meta .sesion__publico { font-size: .6875rem; }
+.ficha__enlace-horario { margin-top: var(--e-4); }
+
+.vistas { display: none; }
+@media (min-width: 64rem) {
+  .vistas:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); padding-top: var(--e-3); }
+}
+.horario-filtro-activo { margin: var(--e-2) 0 0; font-weight: 600; color: var(--burdeos); }
+.horario-filtro-activo:empty { display: none; }
+
+.agenda { display: grid; gap: 0; padding-block: var(--e-4) var(--e-10); --col: 7.5rem; --alto: 58px; }
+.agenda[hidden] { display: none; }
+.agenda__separador { margin: var(--e-8) 0 var(--e-2); font: 400 1.5rem/1.2 var(--serif); }
+.agenda__horas { position: relative; height: 22px; margin-left: var(--col); font-size: .75rem; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.agenda__horas span { position: absolute; top: 0; left: calc((var(--m) - var(--desde)) / (var(--hasta) - var(--desde)) * 100%); transform: translateX(-50%); }
+.agenda__horas span:first-child { transform: none; }
+.agenda__dia { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); border-top: 1px solid var(--borde-control); }
+.agenda__dia:last-child { border-bottom: 1px solid var(--borde-control); }
+.agenda__nombre { margin: 0; padding: 10px var(--e-3) 0 0; font: 400 1.375rem/1.2 var(--serif); }
+.agenda__pista { position: relative; list-style: none; margin: 0; padding: 0; height: calc(var(--carriles) * var(--alto) + 12px);
+  background-image: repeating-linear-gradient(to right, var(--linea) 0 1px, transparent 1px calc(100% * 60 / (var(--hasta) - var(--desde)))); }
+.bloque { position: absolute; top: calc(6px + var(--carril) * var(--alto)); height: calc(var(--alto) - 4px);
+  left: calc((var(--a) - var(--desde)) / (var(--hasta) - var(--desde)) * 100% + 1px);
+  width: calc((var(--b) - var(--a)) / (var(--hasta) - var(--desde)) * 100% - 3px); margin: 0; }
+.bloque[hidden] { display: none; }
+.bloque a { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 3px 8px; border: 1.5px solid var(--infantil); border-radius: var(--r-s); background: var(--infantil-fondo); color: var(--texto); text-decoration: none; overflow: hidden; transition: box-shadow .15s; }
+.bloque--adultos a { border-color: var(--adultos); background: var(--adultos-fondo); }
+.bloque a:hover { box-shadow: var(--sombra-2); position: relative; z-index: 2; }
+.bloque a:focus-visible { outline: 3px solid var(--burdeos); outline-offset: 2px; position: relative; z-index: 3; }
+.bloque__hora, .bloque__clase, .bloque__grupo { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.bloque__hora { font-size: .6875rem; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.bloque__clase { font-size: .8125rem; font-weight: 700; }
+.bloque__grupo { font-size: .75rem; color: var(--texto-2); }
+
+@media print {
+  .cabecera, .pie, .barra-prueba, .saltar, .horario-controles, .vistas .chips, .dias-pestanas, .agenda, .horario-imprimir, main > .nota { display: none !important; }
+  .vistas, .vistas[hidden] { display: block !important; }
+  body { background: #fff !important; color: #000; }
+  .cabeza-pagina { padding: 0 0 8pt; }
+  .semana, .semana[hidden] { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10pt; padding: 0; }
+  .semana .dia { display: flex !important; break-inside: avoid; }
+  .semana .dia[hidden], .semana .dia--sin-clases { display: none !important; }
+  .dia__nombre { font-size: 14pt; border-bottom-color: #000; }
+  .sesion { background: none !important; border: 1px solid #000 !important; break-inside: avoid; padding: 3pt 5pt; }
+  .sesion[hidden] { display: none !important; }
+  .sesion__grupo::after { display: none; }
+  .sesion__grupo { color: #000; }
+  .dia__vacio { display: none !important; }
+  @page { margin: 12mm; }
+}
