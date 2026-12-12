@@ -25,22 +25,25 @@
   <link rel="preload" href="../../assets/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/dm-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/estilos.css?v=20261212134547">
+  <link rel="stylesheet" href="../../assets/css/estilos.css?v=20261212135314">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "DanceSchool",
+    "@id": "https://www.escueladedanzatriana.es/#escuela",
     "name": "Escuela de Danza Triana",
+    "description": "Escuela de danza en Fuenlabrada desde 1990: danza española, flamenco, ballet, folklore, escuela bolera y danza urbana para niñas, niños y adultos.",
     "url": "https://www.escueladedanzatriana.es/",
     "logo": "https://www.escueladedanzatriana.es/favicon-512.png",
     "image": "https://www.escueladedanzatriana.es/assets/compartir.jpg",
     "foundingDate": "1990",
     "telephone": "+34916085105",
     "address": { "@type": "PostalAddress", "streetAddress": "C/ Embalse, 1B", "postalCode": "28942", "addressLocality": "Fuenlabrada", "addressRegion": "Madrid", "addressCountry": "ES" },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Triana+Escuela+de+Danza+C.+Embalse+1+Fuenlabrada",
     "sameAs": ["https://www.instagram.com/escueladedanzatriana", "https://www.facebook.com/EscuelaDeDanzaTriana/"]
   }
   </script>
-  <script defer src="../../assets/js/app.js?v=20261212134547"></script>
+  <script defer src="../../assets/js/app.js?v=20261212135314"></script>
 </head>
 <body class=" con-barra">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -100,6 +103,8 @@
       <p class="destacado">El paso siguiente a Iniciación: danza española, estilizada, ballet y flamenco.</p>
       <dl class="resumen">
         <div><dt>Días</dt><dd>Miércoles y jueves</dd></div>
+        <div><dt>Horario</dt><dd>de 17:00 a 19:15</dd></div>
+        <div><dt>A la semana</dt><dd>4 h de clase</dd></div>
       </dl>
       <p class="ficha__consulta">¿Edad, precio o plazas? Pregunta en el <a href="tel:+34916085105" data-evento="llamar" data-origen="ficha_consulta">916 085 105</a>. </p>
       <div class="botones ficha__botones">
@@ -112,16 +117,50 @@
 
   <section class="ficha__seccion" aria-labelledby="t-horario">
     <h2 id="t-horario" class="h2">Horario</h2>
-    <table class="tabla">
-      <caption class="visualmente-oculto">Horario del grupo Preparatorio</caption>
-      <thead><tr><th scope="col">Día</th><th scope="col">Hora</th><th scope="col">Clase</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Jueves</th><td class="tabla__hora">17:00–18:00</td><td>Danza española</td></tr>
-        <tr><th scope="row">Miércoles</th><td class="tabla__hora">18:15–19:15</td><td>Estilizada</td></tr>
-        <tr><th scope="row">Jueves</th><td class="tabla__hora">17:00–18:00</td><td>Ballet</td></tr>
-        <tr><th scope="row">Jueves</th><td class="tabla__hora">18:00–19:00</td><td>Flamenco</td></tr>
-      </tbody>
-    </table>
+    <ol class="semana-grupo" aria-label="Semana del grupo Preparatorio">
+      <li class="semana-grupo__dia semana-grupo__dia--libre">
+        <p class="semana-grupo__nombre"><span class="semana-grupo__largo">Lunes</span><abbr class="semana-grupo__corto" title="Lunes">Lun</abbr></p>
+        <p class="semana-grupo__vacio">Sin clase</p>
+      </li>
+      <li class="semana-grupo__dia semana-grupo__dia--libre">
+        <p class="semana-grupo__nombre"><span class="semana-grupo__largo">Martes</span><abbr class="semana-grupo__corto" title="Martes">Mar</abbr></p>
+        <p class="semana-grupo__vacio">Sin clase</p>
+      </li>
+      <li class="semana-grupo__dia">
+        <p class="semana-grupo__nombre"><span class="semana-grupo__largo">Miércoles</span><abbr class="semana-grupo__corto" title="Miércoles">Mié</abbr></p>
+        <ul class="semana-grupo__clases">
+          <li class="semana-grupo__clase semana-grupo__clase--comun">
+            <span class="semana-grupo__hora">18:15<span class="semana-grupo__fin">–19:15</span></span>
+            <span class="semana-grupo__disciplina">Estilizada</span><span class="semana-grupo__con">Con Preparatorio y 1.º</span>
+          </li>
+        </ul>
+      </li>
+      <li class="semana-grupo__dia">
+        <p class="semana-grupo__nombre"><span class="semana-grupo__largo">Jueves</span><abbr class="semana-grupo__corto" title="Jueves">Jue</abbr></p>
+        <ul class="semana-grupo__clases">
+          <li class="semana-grupo__clase">
+            <span class="semana-grupo__hora">17:00<span class="semana-grupo__fin">–18:00</span></span>
+            <span class="semana-grupo__disciplina">Danza española</span>
+          </li>
+          <li class="semana-grupo__clase semana-grupo__clase--comun">
+            <span class="semana-grupo__hora">17:00<span class="semana-grupo__fin">–18:00</span></span>
+            <span class="semana-grupo__disciplina">Ballet</span><span class="semana-grupo__con">Con Preparatorio y 1.º</span>
+          </li>
+          <li class="semana-grupo__clase semana-grupo__clase--comun">
+            <span class="semana-grupo__hora">18:00<span class="semana-grupo__fin">–19:00</span></span>
+            <span class="semana-grupo__disciplina">Flamenco</span><span class="semana-grupo__con">Con Preparatorio y 1.º</span>
+          </li>
+        </ul>
+      </li>
+      <li class="semana-grupo__dia semana-grupo__dia--libre">
+        <p class="semana-grupo__nombre"><span class="semana-grupo__largo">Viernes</span><abbr class="semana-grupo__corto" title="Viernes">Vie</abbr></p>
+        <p class="semana-grupo__vacio">Sin clase</p>
+      </li>
+      <li class="semana-grupo__dia semana-grupo__dia--libre">
+        <p class="semana-grupo__nombre"><span class="semana-grupo__largo">Sábado</span><abbr class="semana-grupo__corto" title="Sábado">Sáb</abbr></p>
+        <p class="semana-grupo__vacio">Sin clase</p>
+      </li>
+    </ol>
     <p class="ficha__enlace-horario"><a class="enlace" href="../../horario/index.html#g-preparatorio" data-evento="ver_horario_grupo">Ver la semana de Preparatorio en el horario <span aria-hidden="true">→</span></a></p>
   </section>
 
@@ -145,6 +184,15 @@
     <p class="nota">¿Otra duda? Llama al <a href="tel:+34916085105">916 085 105</a> o mira las <a href="../../preguntas-frecuentes/index.html">preguntas frecuentes</a>.</p>
   </section>
 </article>
+
+<section class="banda banda--suave cierre cierre--grupo" aria-labelledby="t-probar">
+  <h2 id="t-probar" class="h2">¿Te encaja Preparatorio?</h2>
+  <p class="secundario">La primera clase es gratis. Pídela con este grupo ya elegido y la escuela te llama para fijar el día.</p>
+  <div class="botones botones--centro">
+    <a class="boton boton--principal" href="../../clase-de-prueba/index.html#g-preparatorio" data-evento="cta_prueba" data-origen="ficha_cierre">Probar Preparatorio</a>
+    <a class="boton boton--secundario" href="tel:+34916085105" data-evento="llamar" data-origen="ficha_cierre">Llamar al 916 085 105</a>
+  </div>
+</section>
 
 <section class="seccion" aria-labelledby="t-otros">
   <h2 id="t-otros" class="h2">Otros grupos para niñas y niños</h2>
@@ -181,6 +229,43 @@
 
   </ul>
 </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Clases", "item": "https://www.escueladedanzatriana.es/clases/" },
+        { "@type": "ListItem", "position": 2, "name": "Preparatorio", "item": "https://www.escueladedanzatriana.es/clases/preparatorio/" }
+      ]
+    },
+    {
+      "@type": "Course",
+      "name": "Preparatorio",
+      "description": "El paso siguiente a Iniciación: danza española, estilizada, ballet y flamenco.",
+      "url": "https://www.escueladedanzatriana.es/clases/preparatorio/",
+      "inLanguage": "es",
+      "educationalLevel": "Iniciación",
+      "audience": { "@type": "Audience", "audienceType": "Niñas y niños" },
+      "about": ["Danza española","Estilizada","Ballet","Flamenco"],
+      "provider": { "@type": "DanceSchool", "@id": "https://www.escueladedanzatriana.es/#escuela", "name": "Escuela de Danza Triana" },
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "onsite",
+        "location": { "@type": "Place", "name": "Escuela de Danza Triana", "address": { "@type": "PostalAddress", "streetAddress": "C/ Embalse, 1B", "postalCode": "28942", "addressLocality": "Fuenlabrada", "addressRegion": "Madrid", "addressCountry": "ES" } },
+        "courseSchedule": [
+          { "@type": "Schedule", "repeatFrequency": "P1W", "byDay": "https://schema.org/Thursday", "startTime": "17:00", "endTime": "18:00", "name": "Danza española" },
+          { "@type": "Schedule", "repeatFrequency": "P1W", "byDay": "https://schema.org/Wednesday", "startTime": "18:15", "endTime": "19:15", "name": "Estilizada" },
+          { "@type": "Schedule", "repeatFrequency": "P1W", "byDay": "https://schema.org/Thursday", "startTime": "17:00", "endTime": "18:00", "name": "Ballet" },
+          { "@type": "Schedule", "repeatFrequency": "P1W", "byDay": "https://schema.org/Thursday", "startTime": "18:00", "endTime": "19:00", "name": "Flamenco" }
+        ]
+      }
+    }
+  ]
+}
+</script>
 
   </main>
 

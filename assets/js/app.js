@@ -205,15 +205,47 @@
     ponerVista();
   }
 
+  /* ---------- ¿Qué clase es para mí? ---------- */
+  var elige = document.querySelector("[data-elige]");
+  if (elige) {
+    elige.hidden = false;
+    var items = Array.prototype.slice.call(elige.querySelectorAll(".encaja"));
+    var recuento = elige.querySelector("[data-elige-recuento]");
+    var notaE = elige.querySelector("[data-elige-nota]");
+    var valor = function (n) { var r = elige.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; };
+    var aplicarE = function () {
+      var quien = valor("e-quien"), exp = valor("e-exp"), estilo = elige.querySelector("#e-estilo").value;
+      if (!quien || !exp) {
+        items.forEach(function (li) { li.hidden = true; });
+        recuento.textContent = !quien && !exp ? "Elige quién va a bailar y si ha bailado antes." : (!quien ? "Falta elegir quién va a bailar." : "Falta elegir si ha bailado antes.");
+        notaE.hidden = true;
+        return;
+      }
+      var n = 0;
+      items.forEach(function (li) {
+        var ok = li.dataset.publico === quien && li.dataset.exp.split("|").indexOf(exp) > -1 &&
+          (!estilo || li.dataset.disciplinas.split("|").indexOf(estilo) > -1);
+        li.hidden = !ok; if (ok) n++;
+      });
+      recuento.textContent = n === 0 ? "Ningún grupo encaja con esas respuestas. Prueba con otro estilo o llama a la escuela." : (n === 1 ? "Te encaja 1 grupo" : "Te encajan " + n + " grupos");
+      notaE.hidden = false;
+      medir("elige_resultado", { quien: quien, exp: exp, estilo: estilo || "todos", grupos: n });
+    };
+    elige.addEventListener("change", aplicarE);
+  }
+
   /* ---------- Clase de prueba ---------- */
   var form = document.querySelector("[data-prueba]");
   if (form) {
     var pasos = Array.prototype.slice.call(form.querySelectorAll("[data-paso]"));
     var progreso = form.querySelector("[data-progreso]");
+    var barra = form.querySelector("[data-pasos-barra]");
+    var elegido = form.querySelector("[data-elegido]");
     var atras = form.querySelector("[data-atras]");
     var siguiente = form.querySelector("[data-siguiente]");
     var enviar = form.querySelector("[data-enviar]");
-    var grupo = form.querySelector("#grupo");
+    var radiosGrupo = Array.prototype.slice.call(form.querySelectorAll('input[name="grupo"]'));
+    var grupoElegido = function () { return form.querySelector('input[name="grupo"]:checked'); };
     var errorEnvio = form.querySelector("[data-estado-envio]");
     var anuncio = form.querySelector("[data-anuncio]");
     var modoForm = form.getAttribute("data-modo");
@@ -222,9 +254,10 @@
     var publicoElegido = function () { var r = form.querySelector('input[name="para"]:checked'); return r ? r.dataset.publico : ""; };
     var filtrarGrupos = function () {
       var p = publicoElegido();
-      grupo.querySelectorAll("optgroup").forEach(function (og) { var ok = !p || og.dataset.publico === p; og.hidden = !ok; og.disabled = !ok; });
-      var sel = grupo.selectedOptions[0];
-      if (sel && sel.parentElement.tagName === "OPTGROUP" && sel.parentElement.disabled) grupo.value = "";
+      form.querySelectorAll(".grupos-opcion").forEach(function (b) {
+        var ok = !p || b.dataset.publico === p; b.hidden = !ok;
+        if (!ok) b.querySelectorAll("input").forEach(function (r) { r.checked = false; });
+      });
       form.querySelectorAll("[data-solo]").forEach(function (c) { c.hidden = !!p && c.dataset.solo !== p; });
     };
     // Asocia o retira el error de un campo (o de un grupo de radios, a través de su fieldset)
@@ -239,6 +272,7 @@
       var campos = form.querySelectorAll('[name="' + nombre + '"]');
       campos.forEach(function (c) { if (si) c.setAttribute("aria-invalid", "true"); else c.removeAttribute("aria-invalid"); });
       if (nombre === "para") describir(form.querySelector('[data-paso="1"]'), "error-para", si);
+      else if (nombre === "grupo") describir(form.querySelector('[data-paso="2"]'), "error-grupo", si);
       else campos.forEach(function (c) { describir(c, "error-" + nombre, si); });
       return !si;
     };
@@ -246,7 +280,7 @@
     var validar = function (i) {
       var ok = true;
       if (i === 0) ok = marcarError("para", !publicoElegido()) && ok;
-      if (i === 1) ok = marcarError("grupo", !grupo.value) && ok;
+      if (i === 1) ok = marcarError("grupo", !grupoElegido()) && ok;
       if (i === 2) {
         ok = marcarError("nombre", !form.elements.nombre.value.trim()) && ok;
         ok = marcarError("telefono", form.elements.telefono.value.replace(/\D/g, "").length < 9) && ok;
@@ -254,7 +288,7 @@
         ok = marcarError("privacidad", !form.elements.privacidad.checked) && ok;
       }
       if (!ok) {
-        var primero = pasos[i].querySelector('[aria-invalid="true"]');
+        var primero = Array.prototype.filter.call(pasos[i].querySelectorAll('[aria-invalid="true"]'), function (c) { return c.offsetParent !== null; })[0];
         if (primero) primero.focus();
         medir("formulario_error", { paso: i + 1 });
       }
@@ -263,8 +297,18 @@
     var mostrar = function (i, enfocar) {
       actual = i;
       pasos.forEach(function (p, j) { p.hidden = j !== i; });
-      progreso.hidden = false;
       progreso.textContent = "Paso " + (i + 1) + " de " + pasos.length;
+      barra.hidden = false;
+      barra.querySelectorAll("li").forEach(function (li, j) {
+        li.classList.toggle("hecho", j < i);
+        if (j === i) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      });
+      var g = grupoElegido();
+      elegido.hidden = !g;
+      if (g) {
+        elegido.querySelector("[data-elegido-nombre]").textContent = g.value;
+        elegido.querySelector("[data-elegido-horas]").textContent = g.dataset.horas ? "· " + g.dataset.horas : "";
+      }
       atras.hidden = i === 0;
       siguiente.hidden = i === pasos.length - 1;
       enviar.hidden = i !== pasos.length - 1;
@@ -278,11 +322,12 @@
       empezar();
       var n = e.target.name;
       if (n === "para") { filtrarGrupos(); marcarError("para", false); }
-      if (n === "grupo" && grupo.value) marcarError("grupo", false);
+      if (n === "grupo" && grupoElegido()) marcarError("grupo", false);
       if (n === "privacidad" && e.target.checked) marcarError("privacidad", false);
     });
     siguiente.addEventListener("click", function () { if (validar(actual)) { mostrar(actual + 1, true); medir("formulario_paso", { paso: actual + 1 }); } });
     atras.addEventListener("click", function () { mostrar(actual - 1, true); });
+    form.querySelector("[data-cambiar-grupo]").addEventListener("click", function () { mostrar(1, true); });
 
     var ponerEnviando = function (si) {
       enviando = si;
@@ -308,7 +353,8 @@
       fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: datos })
         .then(function (r) {
           if (!r.ok) throw new Error("estado " + r.status);
-          medir("formulario_enviado", { grupo: grupo.selectedOptions[0] ? grupo.selectedOptions[0].dataset.slug || "sin_grupo" : "sin_grupo" });
+          var ge = grupoElegido();
+          medir("formulario_enviado", { grupo: ge && ge.dataset.slug ? ge.dataset.slug : "sin_grupo" });
           location.href = destino;
         })
         .catch(function () {
@@ -323,14 +369,13 @@
 
     // Precarga desde la ficha: ?grupo=slug (o #g-slug en el prototipo)
     var slug = new URLSearchParams(location.search).get("grupo") || (location.hash.match(/^#g-([a-z0-9-]+)$/) || [])[1];
-    var opcion = slug && grupo.querySelector('option[data-slug="' + slug.replace(/[^a-z0-9-]/g, "") + '"]');
+    var opcion = slug && form.querySelector('input[name="grupo"][data-slug="' + slug.replace(/[^a-z0-9-]/g, "") + '"]');
     if (opcion) {
-      var radio = form.querySelector('input[name="para"][data-publico="' + opcion.parentElement.dataset.publico + '"]');
+      var radio = form.querySelector('input[name="para"][data-publico="' + opcion.closest(".grupos-opcion").dataset.publico + '"]');
       if (radio) radio.checked = true;
       filtrarGrupos();
-      grupo.value = opcion.value;
+      opcion.checked = true;
       mostrar(2, false);
-      progreso.textContent = "Paso 3 de 3 · Grupo elegido: " + opcion.value;
     } else {
       filtrarGrupos();
       mostrar(0, false);

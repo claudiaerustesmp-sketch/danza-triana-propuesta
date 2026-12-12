@@ -25,22 +25,25 @@
   <link rel="preload" href="../assets/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/dm-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=20261212134547">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=20261212135314">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "DanceSchool",
+    "@id": "https://www.escueladedanzatriana.es/#escuela",
     "name": "Escuela de Danza Triana",
+    "description": "Escuela de danza en Fuenlabrada desde 1990: danza española, flamenco, ballet, folklore, escuela bolera y danza urbana para niñas, niños y adultos.",
     "url": "https://www.escueladedanzatriana.es/",
     "logo": "https://www.escueladedanzatriana.es/favicon-512.png",
     "image": "https://www.escueladedanzatriana.es/assets/compartir.jpg",
     "foundingDate": "1990",
     "telephone": "+34916085105",
     "address": { "@type": "PostalAddress", "streetAddress": "C/ Embalse, 1B", "postalCode": "28942", "addressLocality": "Fuenlabrada", "addressRegion": "Madrid", "addressCountry": "ES" },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Triana+Escuela+de+Danza+C.+Embalse+1+Fuenlabrada",
     "sameAs": ["https://www.instagram.com/escueladedanzatriana", "https://www.facebook.com/EscuelaDeDanzaTriana/"]
   }
   </script>
-  <script defer src="../assets/js/app.js?v=20261212134547"></script>
+  <script defer src="../assets/js/app.js?v=20261212135314"></script>
 </head>
 <body class=" con-barra">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -93,6 +96,296 @@
   <p class="secundario">22 grupos. Elige por edad o por estilo y entra en la ficha para ver el horario.</p>
 </div>
 
+<section class="elige contenedor" aria-labelledby="t-elige" data-elige hidden>
+  <div class="elige__cabeza">
+    <h2 id="t-elige" class="h2">¿Qué clase es para mí?</h2>
+    <p class="secundario">Responde dos preguntas y te mostramos los grupos que encajan, con sus días y horas.</p>
+  </div>
+  <div class="elige__preguntas">
+    <fieldset class="elige__pregunta">
+      <legend class="elige__legend"><span class="elige__num" aria-hidden="true">1</span>¿Quién va a bailar?</legend>
+      <div class="pildoras">
+        <label class="pildora"><input type="radio" name="e-quien" value="infantil"><span>Una niña o un niño</span></label>
+        <label class="pildora"><input type="radio" name="e-quien" value="adultos"><span>Una persona adulta</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="elige__pregunta">
+      <legend class="elige__legend"><span class="elige__num" aria-hidden="true">2</span>¿Ha bailado antes?</legend>
+      <div class="pildoras">
+        <label class="pildora"><input type="radio" name="e-exp" value="cero"><span>Nunca, empieza de cero</span></label>
+        <label class="pildora"><input type="radio" name="e-exp" value="base"><span>Sí, tiene algo de base</span></label>
+        <label class="pildora"><input type="radio" name="e-exp" value="avanzado"><span>Sí, nivel avanzado</span></label>
+      </div>
+    </fieldset>
+    <div class="elige__pregunta">
+      <label class="elige__legend" for="e-estilo"><span class="elige__num" aria-hidden="true">3</span>¿Algún estilo en mente? <span class="opcional">(opcional)</span></label>
+      <div class="selector selector--ancho">
+        <select id="e-estilo" name="e-estilo">
+          <option value="">Cualquier estilo</option>
+          <option value="Ballet">Ballet</option>
+          <option value="Contemporáneo">Contemporáneo</option>
+          <option value="Danza española">Danza española</option>
+          <option value="Danza urbana">Danza urbana</option>
+          <option value="Escuela bolera">Escuela bolera</option>
+          <option value="Estilizada">Estilizada</option>
+          <option value="Flamenco">Flamenco</option>
+          <option value="Folklore">Folklore</option>
+          <option value="Sevillanas">Sevillanas</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="elige__resultado">
+    <p class="elige__recuento" aria-live="polite" data-elige-recuento>Elige quién va a bailar y si ha bailado antes.</p>
+    <ul class="elige__lista" data-elige-lista>
+      <li class="encaja" data-publico="infantil" data-exp="cero" data-disciplinas="Danza española|Ballet" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Iniciación</p>
+          <p class="encaja__meta">Iniciación · Danza española, Ballet</p>
+          <p class="encaja__horas">Lunes y miércoles · 17:15–18:15</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/iniciacion/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Iniciación</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-iniciacion" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Iniciación</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="infantil" data-exp="cero" data-disciplinas="Danza española|Estilizada|Ballet|Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Preparatorio</p>
+          <p class="encaja__meta">Iniciación · Danza española, Estilizada, Ballet, Flamenco</p>
+          <p class="encaja__horas">Miércoles y jueves · de 17:00 a 19:15</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/preparatorio/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Preparatorio</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-preparatorio" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Preparatorio</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="infantil" data-exp="base" data-disciplinas="Danza española|Folklore|Escuela bolera|Estilizada|Ballet|Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">1.º curso</p>
+          <p class="encaja__meta">Básico · Danza española, Folklore, Escuela bolera, Estilizada, Ballet, Flamenco</p>
+          <p class="encaja__horas">Lunes, martes, miércoles y jueves · de 17:00 a 19:30</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/primero/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> 1.º curso</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-primero" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> 1.º curso</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="infantil" data-exp="base" data-disciplinas="Escuela bolera|Folklore|Estilizada|Ballet|Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">3.º y 4.º curso</p>
+          <p class="encaja__meta">Intermedio · Escuela bolera, Folklore, Estilizada, Ballet, Flamenco</p>
+          <p class="encaja__horas">Lunes, martes, miércoles, jueves, viernes y sábado · de 9:15 a 20:00</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/tercero-y-cuarto/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> 3.º y 4.º curso</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-tercero-y-cuarto" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> 3.º y 4.º curso</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="infantil" data-exp="avanzado" data-disciplinas="Estilizada|Folklore|Escuela bolera|Ballet|Flamenco|Contemporáneo" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">5.º y 6.º curso</p>
+          <p class="encaja__meta">Avanzado · Estilizada, Folklore, Escuela bolera, Ballet, Flamenco, Contemporáneo</p>
+          <p class="encaja__horas">Lunes, martes, miércoles, jueves, viernes y sábado · de 9:15 a 20:30</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/quinto-y-sexto/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> 5.º y 6.º curso</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-quinto-y-sexto" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> 5.º y 6.º curso</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="infantil" data-exp="avanzado" data-disciplinas="Estilizada|Escuela bolera|Folklore|Ballet|Flamenco|Contemporáneo" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">7.º curso</p>
+          <p class="encaja__meta">Avanzado · Estilizada, Escuela bolera, Folklore, Ballet, Flamenco, Contemporáneo</p>
+          <p class="encaja__horas">Lunes, martes, miércoles, jueves, viernes y sábado · de 9:15 a 21:30</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/septimo/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> 7.º curso</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-septimo" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> 7.º curso</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="infantil" data-exp="avanzado" data-disciplinas="Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Carrera de flamenco</p>
+          <p class="encaja__meta">Profesional · Flamenco</p>
+          <p class="encaja__horas">Lunes, martes y miércoles · de 17:00 a 20:00</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/carrera-flamenco/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Carrera de flamenco</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-carrera-flamenco" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Carrera de flamenco</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="infantil" data-exp="cero|base|avanzado" data-disciplinas="Danza urbana" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Danza urbana peques</p>
+          <p class="encaja__meta">Todos los niveles · Danza urbana</p>
+          <p class="encaja__horas">Martes y viernes · de 17:15 a 19:00</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/danza-urbana-peques/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Danza urbana peques</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-danza-urbana-peques" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Danza urbana peques</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="infantil" data-exp="cero|base|avanzado" data-disciplinas="Contemporáneo" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Contemporáneo infantil</p>
+          <p class="encaja__meta">Todos los niveles · Contemporáneo</p>
+          <p class="encaja__horas">Viernes · 18:00–19:00</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/contemporaneo-infantil/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Contemporáneo infantil</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-contemporaneo-infantil" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Contemporáneo infantil</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="infantil" data-exp="base|avanzado" data-disciplinas="Ballet" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Puntas</p>
+          <p class="encaja__meta">Iniciación y avanzado · Ballet</p>
+          <p class="encaja__horas">Sábado · de 11:30 a 13:00</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/puntas/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Puntas</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-puntas" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Puntas</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="cero|base|avanzado" data-disciplinas="Danza urbana" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Danza urbana mayores</p>
+          <p class="encaja__meta">Todos los niveles · Danza urbana</p>
+          <p class="encaja__horas">Martes y viernes · de 17:00 a 19:15</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/danza-urbana-mayores/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Danza urbana mayores</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-danza-urbana-mayores" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Danza urbana mayores</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="cero|base|avanzado" data-disciplinas="Ballet" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Ballet para adultas</p>
+          <p class="encaja__meta">Todos los niveles · Ballet</p>
+          <p class="encaja__horas">Martes · 20:00–21:00</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/ballet-adultos/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Ballet para adultas</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-ballet-adultos" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Ballet para adultas</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="cero" data-disciplinas="Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Compás</p>
+          <p class="encaja__meta">Iniciación · Flamenco</p>
+          <p class="encaja__horas">Lunes · 20:00–21:30</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/compas/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Compás</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-compas" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Compás</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="cero|base" data-disciplinas="Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Alma</p>
+          <p class="encaja__meta">Iniciación y medio · Flamenco</p>
+          <p class="encaja__horas">Lunes · 20:00–21:30</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/alma/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Alma</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-alma" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Alma</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="base" data-disciplinas="Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Canasteras</p>
+          <p class="encaja__meta">Medio · Flamenco</p>
+          <p class="encaja__horas">Martes y viernes · 20:00–21:00</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/canasteras/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Canasteras</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-canasteras" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Canasteras</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="base|avanzado" data-disciplinas="Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Flamencuras</p>
+          <p class="encaja__meta">Medio y avanzado · Flamenco</p>
+          <p class="encaja__horas">Martes y jueves · de 20:15 a 22:30</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/flamencuras/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Flamencuras</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-flamencuras" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Flamencuras</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="base" data-disciplinas="Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Samencuras</p>
+          <p class="encaja__meta">Medio · Flamenco</p>
+          <p class="encaja__horas">Sábado · 10:45–12:00</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/samencuras/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Samencuras</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-samencuras" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Samencuras</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="cero" data-disciplinas="Folklore" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Folklóricas</p>
+          <p class="encaja__meta">Iniciación · Folklore</p>
+          <p class="encaja__horas">Lunes · 20:00–21:00</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/folkloricas/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Folklóricas</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-folkloricas" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Folklóricas</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="cero|base|avanzado" data-disciplinas="Sevillanas" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Sevillanas</p>
+          <p class="encaja__meta">Todos los niveles · Sevillanas</p>
+          <p class="encaja__horas">Miércoles · 19:15–20:15</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/sevillanas/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Sevillanas</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-sevillanas" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Sevillanas</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="cero|base|avanzado" data-disciplinas="Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Bata y mantón</p>
+          <p class="encaja__meta">Todos los niveles · Flamenco</p>
+          <p class="encaja__horas">Viernes · 18:00–18:30</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/bata-y-manton/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Bata y mantón</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-bata-y-manton" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Bata y mantón</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="avanzado" data-disciplinas="Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Flamenco avanzado</p>
+          <p class="encaja__meta">Avanzado · Flamenco</p>
+          <p class="encaja__horas">Sábado · 12:15–13:15</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/flamenco-avanzado/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Flamenco avanzado</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-flamenco-avanzado" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Flamenco avanzado</span></a>
+        </div>
+      </li>
+      <li class="encaja" data-publico="adultos" data-exp="avanzado" data-disciplinas="Flamenco" hidden>
+        <div class="encaja__texto">
+          <p class="encaja__nombre">Taller coreográfico</p>
+          <p class="encaja__meta">Avanzado · Flamenco</p>
+          <p class="encaja__horas">Miércoles · 21:00–22:00</p>
+        </div>
+        <div class="encaja__acciones">
+          <a class="boton boton--secundario boton--compacto" href="../clases/taller-coreografico/index.html" data-evento="ver_ficha" data-origen="elige">Ver grupo<span class="visualmente-oculto"> Taller coreográfico</span></a>
+          <a class="boton boton--principal boton--compacto" href="../clase-de-prueba/index.html#g-taller-coreografico" data-evento="cta_prueba" data-origen="elige">Probar<span class="visualmente-oculto"> Taller coreográfico</span></a>
+        </div>
+      </li>
+    </ul>
+    <p class="elige__nota" data-elige-nota hidden>La escuela confirma el grupo en la clase de prueba según la edad y la experiencia. ¿Dudas? Llama al <a href="tel:+34916085105" data-evento="llamar" data-origen="elige">916 085 105</a>.</p>
+  </div>
+</section>
+
+<h2 class="visualmente-oculto">Todos los grupos</h2>
 <div class="filtros filtros--fijos" data-filtros hidden>
   <div class="chips" role="group" aria-label="Filtrar por público">
     <button type="button" class="chip" aria-pressed="true" data-filtro-publico="todos">Todos</button>

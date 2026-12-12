@@ -25,22 +25,25 @@
   <link rel="preload" href="../assets/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/dm-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=20261212134547">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=20261212135314">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "DanceSchool",
+    "@id": "https://www.escueladedanzatriana.es/#escuela",
     "name": "Escuela de Danza Triana",
+    "description": "Escuela de danza en Fuenlabrada desde 1990: danza española, flamenco, ballet, folklore, escuela bolera y danza urbana para niñas, niños y adultos.",
     "url": "https://www.escueladedanzatriana.es/",
     "logo": "https://www.escueladedanzatriana.es/favicon-512.png",
     "image": "https://www.escueladedanzatriana.es/assets/compartir.jpg",
     "foundingDate": "1990",
     "telephone": "+34916085105",
     "address": { "@type": "PostalAddress", "streetAddress": "C/ Embalse, 1B", "postalCode": "28942", "addressLocality": "Fuenlabrada", "addressRegion": "Madrid", "addressCountry": "ES" },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Triana+Escuela+de+Danza+C.+Embalse+1+Fuenlabrada",
     "sameAs": ["https://www.instagram.com/escueladedanzatriana", "https://www.facebook.com/EscuelaDeDanzaTriana/"]
   }
   </script>
-  <script defer src="../assets/js/app.js?v=20261212134547"></script>
+  <script defer src="../assets/js/app.js?v=20261212135314"></script>
 </head>
 <body class="prueba">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -97,7 +100,12 @@
 <form class="formulario" name="clase-de-prueba" data-prueba data-modo="demo" data-gracias="../gracias/index.html" novalidate>
   <p class="oculto-bot" aria-hidden="true"><label>No rellenes este campo <input type="text" name="direccion-web" tabindex="-1" autocomplete="off"></label></p>
 
-  <p class="progreso" data-progreso hidden></p>
+  <ol class="pasos-barra" data-pasos-barra hidden>
+    <li data-marca="1"><span class="pasos-barra__num" aria-hidden="true">1</span><span class="pasos-barra__texto">Para quién</span></li>
+    <li data-marca="2"><span class="pasos-barra__num" aria-hidden="true">2</span><span class="pasos-barra__texto">Grupo</span></li>
+    <li data-marca="3"><span class="pasos-barra__num" aria-hidden="true">3</span><span class="pasos-barra__texto">Tus datos</span></li>
+  </ol>
+  <p class="visualmente-oculto" data-progreso></p>
 
   <fieldset class="paso" data-paso="1">
     <legend class="h2">¿Para quién es la clase?</legend>
@@ -108,47 +116,53 @@
     <p class="error" id="error-para" data-error="para" hidden>Elige para quién es la clase.</p>
   </fieldset>
 
-  <fieldset class="paso" data-paso="2">
+  <fieldset class="paso" data-paso="2" aria-describedby="ayuda-grupo">
     <legend class="h2">Elige grupo</legend>
-    <label class="campo" for="grupo">
-      <span>Grupo</span>
-    </label>
-    <select name="grupo" id="grupo" required aria-describedby="ayuda-grupo">
-      <option value="">Selecciona un grupo</option>
-      <optgroup label="Niñas y niños" data-publico="infantil">
-        <option value="Iniciación" data-slug="iniciacion">Iniciación · Lunes y miércoles</option>
-        <option value="Preparatorio" data-slug="preparatorio">Preparatorio · Miércoles y jueves</option>
-        <option value="1.º curso" data-slug="primero">1.º curso · Lunes, martes, miércoles y jueves</option>
-        <option value="3.º y 4.º curso" data-slug="tercero-y-cuarto">3.º y 4.º curso · Lunes, martes, miércoles, jueves, viernes y sábado</option>
-        <option value="5.º y 6.º curso" data-slug="quinto-y-sexto">5.º y 6.º curso · Lunes, martes, miércoles, jueves, viernes y sábado</option>
-        <option value="7.º curso" data-slug="septimo">7.º curso · Lunes, martes, miércoles, jueves, viernes y sábado</option>
-        <option value="Carrera de flamenco" data-slug="carrera-flamenco">Carrera de flamenco · Lunes, martes y miércoles</option>
-        <option value="Danza urbana peques" data-slug="danza-urbana-peques">Danza urbana peques · Martes y viernes</option>
-        <option value="Contemporáneo infantil" data-slug="contemporaneo-infantil">Contemporáneo infantil · Viernes</option>
-        <option value="Puntas" data-slug="puntas">Puntas · Sábado</option>
-      </optgroup>
-      <optgroup label="Adultos" data-publico="adultos">
-        <option value="Danza urbana mayores" data-slug="danza-urbana-mayores">Danza urbana mayores · Martes y viernes</option>
-        <option value="Ballet para adultas" data-slug="ballet-adultos">Ballet para adultas · Martes</option>
-        <option value="Compás" data-slug="compas">Compás · Lunes</option>
-        <option value="Alma" data-slug="alma">Alma · Lunes</option>
-        <option value="Canasteras" data-slug="canasteras">Canasteras · Martes y viernes</option>
-        <option value="Flamencuras" data-slug="flamencuras">Flamencuras · Martes y jueves</option>
-        <option value="Samencuras" data-slug="samencuras">Samencuras · Sábado</option>
-        <option value="Folklóricas" data-slug="folkloricas">Folklóricas · Lunes</option>
-        <option value="Sevillanas" data-slug="sevillanas">Sevillanas · Miércoles</option>
-        <option value="Bata y mantón" data-slug="bata-y-manton">Bata y mantón · Viernes</option>
-        <option value="Flamenco avanzado" data-slug="flamenco-avanzado">Flamenco avanzado · Sábado</option>
-        <option value="Taller coreográfico" data-slug="taller-coreografico">Taller coreográfico · Miércoles</option>
-      </optgroup>
-      <option value="No lo sé, que me orienten">No lo sé, que me orienten</option>
-    </select>
-    <p class="nota" id="ayuda-grupo">¿Dudas? Elige «No lo sé» y la escuela te recomienda grupo. <a href="../horario/index.html">Ver el horario completo</a></p>
+    <p class="nota" id="ayuda-grupo">¿Dudas? Elige «No lo sé» y la escuela te recomienda grupo. También puedes usar <a href="../clases/index.html#t-elige">¿Qué clase es para mí?</a> o ver el <a href="../horario/index.html">horario completo</a>.</p>
+    <div class="opciones opciones--grupo">
+      <label class="opcion opcion--grupo opcion--orienta"><input type="radio" name="grupo" value="No lo sé, que me orienten" data-slug="" required><span><span class="opcion__titulo">No lo sé, que me orienten</span><span class="opcion__detalle">La escuela te recomienda grupo según la edad y la experiencia</span></span></label>
+    </div>
+    <div class="grupos-opcion" data-publico="infantil">
+      <p class="grupos-opcion__titulo">Niñas y niños</p>
+      <div class="opciones opciones--grupo">
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Iniciación" data-slug="iniciacion" data-horas="Lunes y miércoles · 17:15–18:15"><span><span class="opcion__titulo">Iniciación</span><span class="opcion__detalle">Lunes y miércoles · 17:15–18:15</span><span class="opcion__nivel">Iniciación</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Preparatorio" data-slug="preparatorio" data-horas="Miércoles y jueves · de 17:00 a 19:15"><span><span class="opcion__titulo">Preparatorio</span><span class="opcion__detalle">Miércoles y jueves · de 17:00 a 19:15</span><span class="opcion__nivel">Iniciación</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="1.º curso" data-slug="primero" data-horas="Lunes, martes, miércoles y jueves · de 17:00 a 19:30"><span><span class="opcion__titulo">1.º curso</span><span class="opcion__detalle">Lunes, martes, miércoles y jueves · de 17:00 a 19:30</span><span class="opcion__nivel">Básico</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="3.º y 4.º curso" data-slug="tercero-y-cuarto" data-horas="Lunes, martes, miércoles, jueves, viernes y sábado · de 9:15 a 20:00"><span><span class="opcion__titulo">3.º y 4.º curso</span><span class="opcion__detalle">Lunes, martes, miércoles, jueves, viernes y sábado · de 9:15 a 20:00</span><span class="opcion__nivel">Intermedio</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="5.º y 6.º curso" data-slug="quinto-y-sexto" data-horas="Lunes, martes, miércoles, jueves, viernes y sábado · de 9:15 a 20:30"><span><span class="opcion__titulo">5.º y 6.º curso</span><span class="opcion__detalle">Lunes, martes, miércoles, jueves, viernes y sábado · de 9:15 a 20:30</span><span class="opcion__nivel">Avanzado</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="7.º curso" data-slug="septimo" data-horas="Lunes, martes, miércoles, jueves, viernes y sábado · de 9:15 a 21:30"><span><span class="opcion__titulo">7.º curso</span><span class="opcion__detalle">Lunes, martes, miércoles, jueves, viernes y sábado · de 9:15 a 21:30</span><span class="opcion__nivel">Avanzado</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Carrera de flamenco" data-slug="carrera-flamenco" data-horas="Lunes, martes y miércoles · de 17:00 a 20:00"><span><span class="opcion__titulo">Carrera de flamenco</span><span class="opcion__detalle">Lunes, martes y miércoles · de 17:00 a 20:00</span><span class="opcion__nivel">Profesional</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Danza urbana peques" data-slug="danza-urbana-peques" data-horas="Martes y viernes · de 17:15 a 19:00"><span><span class="opcion__titulo">Danza urbana peques</span><span class="opcion__detalle">Martes y viernes · de 17:15 a 19:00</span><span class="opcion__nivel">Todos los niveles</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Contemporáneo infantil" data-slug="contemporaneo-infantil" data-horas="Viernes · 18:00–19:00"><span><span class="opcion__titulo">Contemporáneo infantil</span><span class="opcion__detalle">Viernes · 18:00–19:00</span><span class="opcion__nivel">Todos los niveles</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Puntas" data-slug="puntas" data-horas="Sábado · de 11:30 a 13:00"><span><span class="opcion__titulo">Puntas</span><span class="opcion__detalle">Sábado · de 11:30 a 13:00</span><span class="opcion__nivel">Iniciación y avanzado</span></span></label>
+      </div>
+    </div>
+    <div class="grupos-opcion" data-publico="adultos">
+      <p class="grupos-opcion__titulo">Adultos</p>
+      <div class="opciones opciones--grupo">
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Danza urbana mayores" data-slug="danza-urbana-mayores" data-horas="Martes y viernes · de 17:00 a 19:15"><span><span class="opcion__titulo">Danza urbana mayores</span><span class="opcion__detalle">Martes y viernes · de 17:00 a 19:15</span><span class="opcion__nivel">Todos los niveles</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Ballet para adultas" data-slug="ballet-adultos" data-horas="Martes · 20:00–21:00"><span><span class="opcion__titulo">Ballet para adultas</span><span class="opcion__detalle">Martes · 20:00–21:00</span><span class="opcion__nivel">Todos los niveles</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Compás" data-slug="compas" data-horas="Lunes · 20:00–21:30"><span><span class="opcion__titulo">Compás</span><span class="opcion__detalle">Lunes · 20:00–21:30</span><span class="opcion__nivel">Iniciación</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Alma" data-slug="alma" data-horas="Lunes · 20:00–21:30"><span><span class="opcion__titulo">Alma</span><span class="opcion__detalle">Lunes · 20:00–21:30</span><span class="opcion__nivel">Iniciación y medio</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Canasteras" data-slug="canasteras" data-horas="Martes y viernes · 20:00–21:00"><span><span class="opcion__titulo">Canasteras</span><span class="opcion__detalle">Martes y viernes · 20:00–21:00</span><span class="opcion__nivel">Medio</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Flamencuras" data-slug="flamencuras" data-horas="Martes y jueves · de 20:15 a 22:30"><span><span class="opcion__titulo">Flamencuras</span><span class="opcion__detalle">Martes y jueves · de 20:15 a 22:30</span><span class="opcion__nivel">Medio y avanzado</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Samencuras" data-slug="samencuras" data-horas="Sábado · 10:45–12:00"><span><span class="opcion__titulo">Samencuras</span><span class="opcion__detalle">Sábado · 10:45–12:00</span><span class="opcion__nivel">Medio</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Folklóricas" data-slug="folkloricas" data-horas="Lunes · 20:00–21:00"><span><span class="opcion__titulo">Folklóricas</span><span class="opcion__detalle">Lunes · 20:00–21:00</span><span class="opcion__nivel">Iniciación</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Sevillanas" data-slug="sevillanas" data-horas="Miércoles · 19:15–20:15"><span><span class="opcion__titulo">Sevillanas</span><span class="opcion__detalle">Miércoles · 19:15–20:15</span><span class="opcion__nivel">Todos los niveles</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Bata y mantón" data-slug="bata-y-manton" data-horas="Viernes · 18:00–18:30"><span><span class="opcion__titulo">Bata y mantón</span><span class="opcion__detalle">Viernes · 18:00–18:30</span><span class="opcion__nivel">Todos los niveles</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Flamenco avanzado" data-slug="flamenco-avanzado" data-horas="Sábado · 12:15–13:15"><span><span class="opcion__titulo">Flamenco avanzado</span><span class="opcion__detalle">Sábado · 12:15–13:15</span><span class="opcion__nivel">Avanzado</span></span></label>
+        <label class="opcion opcion--grupo"><input type="radio" name="grupo" value="Taller coreográfico" data-slug="taller-coreografico" data-horas="Miércoles · 21:00–22:00"><span><span class="opcion__titulo">Taller coreográfico</span><span class="opcion__detalle">Miércoles · 21:00–22:00</span><span class="opcion__nivel">Avanzado</span></span></label>
+      </div>
+    </div>
     <p class="error" id="error-grupo" data-error="grupo" hidden>Elige un grupo o la opción «No lo sé».</p>
   </fieldset>
 
   <fieldset class="paso" data-paso="3">
     <legend class="h2">Tus datos</legend>
+    <div class="elegido" data-elegido hidden>
+      <p class="elegido__texto"><span class="elegido__etiqueta">Clase de prueba en</span> <strong data-elegido-nombre></strong> <span class="elegido__horas" data-elegido-horas></span></p>
+      <button type="button" class="enlace-boton" data-cambiar-grupo>Cambiar<span class="visualmente-oculto"> de grupo</span></button>
+    </div>
     <div class="campo">
       <label for="f-nombre">Nombre de contacto</label>
       <input type="text" id="f-nombre" name="nombre" autocomplete="name" required>
